@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A2 Hören Antwortbogen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one narrow exam sheet, a sticky control bar, four ruled sections with bubble-style answer marks. */
+:root{
+  --bg:#E9ECF2; --paper:#FBFBFD; --ink:#16203A; --muted:#566079; --rule:#CBD1DE;
+  --mark:#F2C233; --ok:#157345; --ok-bg:#DDF1E6; --bad:#B8342A; --bad-bg:#F9E0DD; --skip-bg:#FFF4D1;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.wrap{max-width:780px;margin:0 auto}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:780px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{min-width:0}
+.brand h1{margin:0;font:600 1.05rem/1.2 var(--font-body);letter-spacing:.01em}
+.brand p{margin:2px 0 0;font:500 .72rem/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{font:600 .85rem var(--font-mono);font-variant-numeric:tabular-nums;padding-right:4px}
+button.btn{font:600 .85rem var(--font-body);padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button.btn.primary{background:var(--ink);color:var(--paper)}
+button.btn:hover{background:var(--mark);color:#16203A;border-color:var(--ink)}
+button.btn.danger{border-color:var(--bad);color:var(--bad)}
+button.btn.danger:hover{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.progress{height:4px;background:var(--rule);margin-top:10px;max-width:780px;margin-inline:auto}
+.progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
+
+.result{margin:20px 0 0;padding:18px 20px;border:2px solid var(--ink);background:var(--paper)}
+.result[hidden]{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.score b{font:600 2.6rem/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.score span{color:var(--muted);font-size:.95rem}
+.verdict{font-weight:600}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;padding:0;list-style:none;font:500 .82rem var(--font-mono);font-variant-numeric:tabular-nums}
+.parts li{color:var(--muted)} .parts b{color:var(--ink)}
+
+.intro{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink)}
+.teil-h{padding:16px 20px 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.teil-h h2{margin:0;font:600 1.3rem/1.2 var(--font-body)}
+.teil-h p{margin:0;font-size:.88rem;color:var(--muted)}
+.teil-h .t{font:500 .75rem var(--font-mono);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+
+.q{padding:16px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.q:last-child{border-bottom:0}
+.q .n{font:600 1.15rem/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.q .body{min-width:0}
+.q .prompt{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.q.ok{background:var(--ok-bg)} .q.bad{background:var(--bad-bg)} .q.skip{background:var(--skip-bg)}
+.q .tag{display:none;font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.res .q.ok .tag,.res .q.bad .tag,.res .q.skip .tag{display:inline}
+.q.ok .tag{color:var(--ok)} .q.bad .tag{color:var(--bad)} .q.skip .tag{color:var(--muted)}
+
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid transparent;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}
+.opt label:hover{border-color:var(--rule)}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 .8rem var(--font-mono);text-transform:lowercase;background:var(--paper);color:var(--ink)}
+.opt input:checked + label .bub{background:var(--ink);color:var(--paper)}
+.opt input:checked + label{border-color:var(--ink)}
+.opt input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.res .opt.key label{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.res .opt.key .bub{border-color:var(--ok);background:var(--ok);color:#fff}
+.res .opt.wrong label{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.res .opt.wrong .bub{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts.row .opt{flex:1 1 140px}
+
+.why{display:none;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ink);background:var(--bg);font-size:.88rem;color:var(--ink)}
+.why em{font-style:normal;color:var(--muted);font-family:var(--font-mono);font-size:.74rem;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.res .why{display:block}
+
+.ex{padding:14px 20px;border-bottom:1px dashed var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px;color:var(--muted);font-size:.92rem}
+.ex .n{font:600 .75rem/1.9 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.ex b{color:var(--ink)}
+
+.legend{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;list-style:none;font-size:.86rem}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend b{font:600 .85rem var(--font-mono);flex:none;width:1.2em}
+.legend span{min-width:0;overflow-wrap:anywhere}
+.day{padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.day:last-child{border-bottom:0}
+.day .n{font:600 1.15rem/1.8 var(--font-mono)}
+.day .dn{margin:0 0 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);font:600 .9rem var(--font-mono);cursor:pointer;background:var(--paper)}
+.chip input:checked + label{background:var(--ink);color:var(--paper)}
+.chip input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.chip.used label{opacity:.35;border-style:dashed}
+.res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
+.res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
+
+footer{margin-top:24px;color:var(--muted);font-size:.8rem}
+@media (max-width:480px){
+  .q,.ex,.day{grid-template-columns:2.1rem minmax(0,1fr);padding-inline:14px}
+  .teil-h,.legend{padding-inline:14px}
+  .chip label{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <div class="brand"><h1>Goethe A2 · Hören</h1><p>Modelltest · Antwortbogen · 20 Aufgaben</p></div>
+  <div class="ctrl">
+    <span class="count" id="count">0 / 20</span>
+    <button class="btn primary" id="check" type="button">Check answers</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+</div><div class="progress"><i id="bar"></i></div></div>
+
+<div class="wrap" id="root">
+  <div class="result" id="result" hidden></div>
+  <p class="intro">Play the audio and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the audio that decides each question.</p>
+  <div id="sheet"></div>
+  <footer>Key and evidence taken from a transcript of the model-test audio. Teil 2 and Teil 3 picture options are described in words.</footer>
+</div>
+
+<script>
+const SECTIONS=[
+ {id:1,title:'Teil 1',sub:'Fünf kurze Texte · Sie hören jeden Text zweimal · a, b oder c',time:'0:06',kind:'abc',qs:[
+  {n:1,q:'Welche Frage soll man beantworten?',o:{a:'Welche Schauspieler spielen im Film?',b:'Wie heißt der Sänger / die Sängerin?',c:'Wie heißt der Film?'},k:'b',
+   why:'„Den Film und die Schauspieler kennen wir alle. Aber wer singt die Filmmusik?“'},
+  {n:2,q:'Wie kann man heute zum Bahnhof fahren?',o:{a:'vom Stadion mit der S-Bahn',b:'von der Messe mit der U-Bahn',c:'vom Stadtbad mit dem Bus 27'},k:'b',
+   why:'„Sie können aber von der Messe mit der U-Bahn direkt dorthin kommen.“ Bus 27 fährt nicht, die S-Bahn nur bis zum Stadion.'},
+  {n:3,q:'Was möchte Stefanie machen?',o:{a:'mit Tina ins Kino gehen',b:'mit Tina im Garten grillen',c:'Tina zu ihrem Geburtstag einladen'},k:'b',
+   why:'„Deshalb habe ich gedacht, dass wir doch lieber grillen. Wir treffen uns bei mir im Garten.“ Tobias hat Geburtstag, nicht Tina.'},
+  {n:4,q:'Wo findet das Konzert statt?',o:{a:'um 18 Uhr in der Messe',b:'um 19 Uhr im Fußballstadion',c:'um 17 Uhr am Bahnhof'},k:'b',
+   why:'„Es beginnt um 19 Uhr im Fußballstadion.“ Um 17 Uhr fahren nur die Busse vom Bahnhof ab.'},
+  {n:5,q:'Wie wird das Wetter morgen im Osten von Deutschland?',o:{a:'Es gibt Wolken und Regen.',b:'Es ist sonnig, aber es gibt Gewitter.',c:'Die Sonne scheint und es ist warm.'},k:'a',
+   why:'Heute (Samstag) scheint im Osten die Sonne. Morgen (Sonntag): „Der Wind bringt die Wolken nach Ostdeutschland… es regnet fast den ganzen Tag.“'}
+ ]},
+ {id:2,title:'Teil 2',sub:'Ein Gespräch · Sie hören den Text einmal · Bild a–i, jeden Buchstaben nur einmal',time:'8:17',kind:'match',
+  ex:{day:'Montag',letter:'e',text:'Geschenke kaufen im Einkaufszentrum'},
+  legend:{a:'Spaziergang im Schnee',b:'Weihnachtsbaum schmücken',c:'Weihnachtskonzert',d:'Weihnachtsmarkt',e:'Einkaufen im Einkaufszentrum',f:'Zusammen kochen',g:'Kleid anprobieren',h:'Zu Hause lesen und entspannen',i:'Besuch der Eltern'},
+  qs:[
+  {n:6,day:'Dienstag',k:'c',why:'„Das Konzert ist am Dienstag.“'},
+  {n:7,day:'Mittwoch',k:'b',why:'„Wir wollten am Donnerstag den Weihnachtsbaum schmücken. Na gut, dann müssen wir das am Mittwoch machen.“'},
+  {n:8,day:'Donnerstag',k:'i',why:'„Am Donnerstag besuchen uns deine Eltern.“'},
+  {n:9,day:'Freitag',k:'f',why:'„Ich muss am Freitag doch das Essen kochen.“ – „Dann helfe ich dir dabei und wir bleiben zuhause.“'},
+  {n:10,day:'Samstag',k:'h',why:'„Dann bleiben wir Samstag gemütlich zuhause und lesen.“'}
+ ]},
+ {id:3,title:'Teil 3',sub:'Fünf kurze Gespräche · Sie hören jeden Text einmal · a, b oder c',time:'11:24',kind:'abc',qs:[
+  {n:11,q:'Was bestellt die Frau?',o:{a:'Lammkotelett mit grünen Bohnen und Kartoffeln',b:'Schnitzel mit Pommes und Champignons',c:'Schnitzel mit Pommes und grünen Bohnen'},k:'b',
+   why:'„Doch lieber das Schnitzel mit Pommes.“ Als Beilage: „Ich nehme die Champignons.“'},
+  {n:12,q:'Wo treffen sich die beiden Personen?',o:{a:'An der Rezeption',b:'Im Restaurant',c:'Bei den Aufzügen'},k:'a',
+   why:'„Warten Sie einfach an der Rezeption auf mich. Ich hole Sie an der Rezeption ab.“'},
+  {n:13,q:'Was ist das Problem?',o:{a:'Roter Tisch, blaues Regal: die Farben sind falsch',b:'Blauer Tisch, rotes Regal: alles in Ordnung',c:'Blauer Tisch, rotes Regal: der Tisch ist kaputt'},k:'c',
+   why:'„Die Farbe ist richtig und alle Teile sind da, aber der Tisch ist kaputt.“'},
+  {n:14,q:'Welches Gerät kauft der Mann?',o:{a:'Weißes Smartphone (kleines Display)',b:'Tablet (schwarz)',c:'Graues Smartphone (größeres Display)'},k:'a',
+   why:'„Das graue Smartphone gefällt mir nicht so gut. Ich finde das weiße besser. Das nehme ich.“'},
+  {n:15,q:'Wann hat der Mann einen Termin?',o:{a:'Montag, 08. August · 11 Uhr Frau Meier',b:'Dienstag, 09. August · 11 Uhr Frau Meier',c:'Donnerstag, 11. August · 11 Uhr Frau Meier'},k:'b',
+   why:'Montag passt nicht. „Dienstag passt mir auch sehr gut.“ (Dienstag um 11 Uhr)'}
+ ]},
+ {id:4,title:'Teil 4',sub:'Ein Interview · Sie hören den Text zweimal · Ja oder Nein',time:'17:36',kind:'yn',
+  ex:{n:0,text:'Cem ist in der Türkei geboren.',a:'Ja'},
+  qs:[
+  {n:16,q:'Cem hat Deutsch von seinen Eltern gelernt.',k:'N',why:'„Zu Hause haben wir nur Türkisch gesprochen. Aber in der Grundschule habe ich schnell Deutsch gelernt.“'},
+  {n:17,q:'Er hat Geige gespielt.',k:'N',why:'„Ich habe Gitarre in einer Band gespielt.“ Die Eltern wollten, dass er Geige spielt.'},
+  {n:18,q:'Cem spielt oft mit seiner Band.',k:'J',why:'„Ich übe jeden Tag mit meiner Band, wenn ich neben der Arbeit Zeit finde.“'},
+  {n:19,q:'Die Arbeit als Elektriker gefällt Cem.',k:'N',why:'„Ich habe eine Ausbildung zum Elektriker gemacht, aber das macht mir keinen Spaß.“'},
+  {n:20,q:'Er will Musik studieren.',k:'J',why:'„Deshalb möchte ich nächstes Jahr ein Studium an der Musikhochschule beginnen.“'}
+ ]}
+];
+const ALL=SECTIONS.flatMap(s=>s.qs.map(q=>({...q,sec:s})));
+const KEY='a2-hoeren-antwortbogen-v1';
+let st={a:{},checked:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.a)st=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+
+function render(){
+  $('#sheet').innerHTML=SECTIONS.map(s=>{
+    let h=`<section class="teil" aria-labelledby="h${s.id}"><div class="teil-h"><div><h2 id="h${s.id}">${s.title}</h2><p>${esc(s.sub)}</p></div><span class="t">Audio ab ${s.time}</span></div>`;
+    if(s.kind==='match'){
+      h+=`<ul class="legend">${Object.entries(s.legend).map(([l,t])=>`<li><b>${l}</b><span>${esc(t)}</span></li>`).join('')}</ul>`;
+      h+=`<div class="ex"><span class="n">Bsp.</span><span><b>${s.ex.day}</b> → ${s.ex.letter} · ${esc(s.ex.text)}</span></div>`;
+      h+=s.qs.map(q=>`<div class="day q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="dn">${q.day}<span class="tag"></span></p>
+        <div class="chips" role="radiogroup" aria-label="Aufgabe ${q.n}, ${q.day}">${'abcdefghi'.split('').map(l=>`<div class="chip" data-v="${l}"><input type="radio" name="q${q.n}" id="q${q.n}-${l}" value="${l}"><label for="q${q.n}-${l}">${l}</label></div>`).join('')}</div>
+        <p class="why"><em>Audio</em>${esc(q.why)}</p></div></div>`).join('');
+    }else{
+      if(s.kind==='yn')h+=`<div class="ex"><span class="n">Bsp.</span><span><b>${esc(s.ex.text)}</b> → ${s.ex.a}</span></div>`;
+      h+=s.qs.map(q=>{
+        const o=s.kind==='yn'?{J:'Ja',N:'Nein'}:q.o;
+        return `<div class="q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="prompt">${esc(q.q)}<span class="tag"></span></p>
+        <div class="opts${s.kind==='yn'?' row':''}" role="radiogroup" aria-label="Aufgabe ${q.n}">${Object.entries(o).map(([k,t])=>`<div class="opt" data-v="${k}"><input type="radio" name="q${q.n}" id="q${q.n}-${k}" value="${k}"><label for="q${q.n}-${k}"><span class="bub">${s.kind==='yn'?(k==='J'?'✓':'✗'):k}</span><span>${esc(t)}</span></label></div>`).join('')}</div>
+        <p class="why"><em>Audio</em>${esc(q.why)}</p></div></div>`}).join('');
+    }
+    return h+'</section>';
+  }).join('');
+}
+
+function sync(){
+  const root=$('#root');root.classList.toggle('res',st.checked);
+  const used=new Set(SECTIONS[1].qs.map(q=>st.a[q.n]).filter(Boolean));
+  let answered=0,correct=0;const per={};
+  ALL.forEach(q=>{
+    const el=$(`.q[data-n="${q.n}"]`),v=st.a[q.n];
+    if(v)answered++;
+    const ok=v===q.k;if(ok)correct++;
+    (per[q.sec.id]??=[0,0])[1]++;if(ok)per[q.sec.id][0]++;
+    el.querySelectorAll('input').forEach(i=>i.checked=(i.value===v));
+    el.querySelectorAll('[data-v]').forEach(c=>{
+      const k=c.dataset.v;
+      c.classList.toggle('key',st.checked&&k===q.k);
+      c.classList.toggle('wrong',st.checked&&k===v&&v!==q.k);
+      if(q.sec.kind==='match')c.classList.toggle('used',used.has(k)&&k!==v);
+    });
+    el.classList.remove('ok','bad','skip');
+    const tag=$('.tag',el);
+    if(st.checked){
+      el.classList.add(ok?'ok':v?'bad':'skip');
+      tag.textContent=ok?'richtig':v?'falsch':'offen';
+    }else tag.textContent='';
+  });
+  $('#count').textContent=`${answered} / 20`;
+  $('#bar').style.width=(answered/20*100)+'%';
+  $('#check').textContent=st.checked?'Keep practising':'Check answers';
+  const r=$('#result');r.hidden=!st.checked;
+  if(st.checked){
+    const pct=Math.round(correct/20*100),pass=pct>=60;
+    r.innerHTML=`<div class="score"><b>${correct}/20</b><span>${pct} %</span><span class="verdict ${pass?'pass':'fail'}">${pass?'Above the 60 % pass line':'Below the 60 % pass line'}</span></div>
+    <ul class="parts">${SECTIONS.map(s=>`<li>${s.title} <b>${per[s.id][0]}/${per[s.id][1]}</b></li>`).join('')}</ul>${answered<20?`<p style="margin:10px 0 0;color:var(--muted);font-size:.88rem">${20-answered} unanswered count as wrong.</p>`:''}`;
+  }
+}
+
+$('#sheet').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='radio')return;
+  const n=+t.name.slice(1),sec=ALL.find(q=>q.n===n).sec;
+  if(sec.kind==='match')for(const q of sec.qs)if(q.n!==n&&st.a[q.n]===t.value)delete st.a[q.n];
+  st.a[n]=t.value;save();sync();
+});
+$('#check').addEventListener('click',()=>{st.checked=!st.checked;save();sync();if(st.checked)window.scrollTo({top:0,behavior:'smooth'})});
+let armed=null;
+$('#reset').addEventListener('click',function(){
+  if(!armed){this.textContent='Really reset?';this.classList.add('danger');armed=setTimeout(()=>{armed=null;this.textContent='Reset';this.classList.remove('danger')},3500);return}
+  clearTimeout(armed);armed=null;this.textContent='Reset';this.classList.remove('danger');
+  st={a:{},checked:false};save();sync();window.scrollTo({top:0,behavior:'smooth'});
+});
+render();sync();
+</script>
+
+</body>
+</html>
