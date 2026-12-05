@@ -3,7 +3,7 @@
 Folder layout for the YouTube channel's answer sheets (GitHub Pages).
 
     index.html            landing page that lists every test
-    a2-hoeren-01/         first test (A2 Hören)
+    a2-horen-01/         first test (A2 Hören)
     _template/            copy of the sheet to start the next test from
 
 ## Add a new test
