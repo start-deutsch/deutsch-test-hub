@@ -1,4 +1,4 @@
-# Goethe Test Hub
+# Deutsch Test Hub
 
 Folder layout for the YouTube channel's answer sheets (GitHub Pages).
 
@@ -7,7 +7,7 @@ Folder layout for the YouTube channel's answer sheets (GitHub Pages).
     _template/            copy of the sheet to start the next test from
 
 ## Add a new test
-1. Copy the `_template` folder and rename it, e.g. `a2-hoeren-02` or `b1-lesen-01`.
+1. Copy the `_template` folder and rename it, e.g. `a2-horen-02` or `b1-lesen-01`.
 2. In the new `index.html`, edit the `SECTIONS` data (questions, options, key `k`, evidence `why`) and the title.
 3. Add one `<li>` line for it in the top-level `index.html`.
 4. Upload to GitHub and commit. The page appears at
