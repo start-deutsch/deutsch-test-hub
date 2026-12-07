@@ -9,10 +9,20 @@
   module:      "hoeren", "lesen", "schreiben" or "sprechen"
   date:        publish date as YYYY-MM-DD
   description: optional one-line text
+  page:        optional. Path to a ready-made answer sheet HTML page, used instead of exam.js.
   test:        optional. The id of the matching model test video in tests/index.js.
                When set, the exam page shows a "Watch the model test video" link.
 */
 window.EXAMS = [
+  {
+    id: "a2-hoeren-modelltest-179",
+    title: "A2 Hören Modelltest 179",
+    level: "A2",
+    module: "hoeren",
+    date: "2026-12-07",
+    description: "Interactive answer sheet with 20 questions and the line from the audio for each answer",
+    page: "exams/a2-hoeren-modelltest-179/sheet.html", // ready-made answer sheet page (shown inside the site)
+  },
   {
     id: "a2-hoeren-modelltest-01",
     title: "A2 Hören Modelltest 01 (sample)",
