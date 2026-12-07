@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A2 Hören Modelltest 179</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one narrow exam sheet, a sticky control bar, four ruled sections with bubble-style answer marks. */
+:root{
+  --bg:#E9ECF2; --paper:#FBFBFD; --ink:#16203A; --muted:#566079; --rule:#CBD1DE;
+  --mark:#F2C233; --ok:#157345; --ok-bg:#DDF1E6; --bad:#B8342A; --bad-bg:#F9E0DD; --skip-bg:#FFF4D1;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.wrap{max-width:none;min-width:0;margin:0 auto}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{min-width:0}
+.brand h1{margin:0;font:600 1.05rem/1.2 var(--font-body);letter-spacing:.01em}
+.brand p{margin:2px 0 0;font:500 .72rem/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{font:600 .85rem var(--font-mono);font-variant-numeric:tabular-nums;padding-right:4px}
+button.btn{font:600 .85rem var(--font-body);padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button.btn.primary{background:var(--ink);color:var(--paper)}
+button.btn:hover{background:var(--mark);color:#16203A;border-color:var(--ink)}
+button.btn.danger{border-color:var(--bad);color:var(--bad)}
+button.btn.danger:hover{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.progress{height:4px;background:var(--rule);margin-top:10px;max-width:1440px;margin-inline:auto}
+.progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
+
+.result{margin:20px 0 0;padding:18px 20px;border:2px solid var(--ink);background:var(--paper)}
+.result[hidden]{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.score b{font:600 2.6rem/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.score span{color:var(--muted);font-size:.95rem}
+.verdict{font-weight:600}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;padding:0;list-style:none;font:500 .82rem var(--font-mono);font-variant-numeric:tabular-nums}
+.parts li{color:var(--muted)} .parts b{color:var(--ink)}
+
+.intro{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink)}
+.teil-h{padding:16px 20px 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.teil-h h2{margin:0;font:600 1.3rem/1.2 var(--font-body)}
+.teil-h p{margin:0;font-size:.88rem;color:var(--muted)}
+.teil-h .t{font:500 .75rem var(--font-mono);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+
+.q{padding:16px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.q:last-child{border-bottom:0}
+.q .n{font:600 1.15rem/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.q .body{min-width:0}
+.q .prompt{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.q.ok{background:var(--ok-bg)} .q.bad{background:var(--bad-bg)} .q.skip{background:var(--skip-bg)}
+.q .tag{display:none;font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.res .q.ok .tag,.res .q.bad .tag,.res .q.skip .tag{display:inline}
+.q.ok .tag{color:var(--ok)} .q.bad .tag{color:var(--bad)} .q.skip .tag{color:var(--muted)}
+
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid transparent;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}
+.opt label:hover{border-color:var(--rule)}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 .8rem var(--font-mono);text-transform:lowercase;background:var(--paper);color:var(--ink)}
+.opt input:checked + label .bub{background:var(--ink);color:var(--paper)}
+.opt input:checked + label{border-color:var(--ink)}
+.opt input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.res .opt.key label{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.res .opt.key .bub{border-color:var(--ok);background:var(--ok);color:#fff}
+.res .opt.wrong label{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.res .opt.wrong .bub{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts.row .opt{flex:1 1 140px}
+
+.why{display:none;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ink);background:var(--bg);font-size:.88rem;color:var(--ink)}
+.why em{font-style:normal;color:var(--muted);font-family:var(--font-mono);font-size:.74rem;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.res .why{display:block}
+
+.ex{padding:14px 20px;border-bottom:1px dashed var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px;color:var(--muted);font-size:.92rem}
+.ex .n{font:600 .75rem/1.9 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.ex b{color:var(--ink)}
+
+.legend{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;list-style:none;font-size:.86rem}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend b{font:600 .85rem var(--font-mono);flex:none;width:1.2em}
+.legend span{min-width:0;overflow-wrap:anywhere}
+.day{padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.day:last-child{border-bottom:0}
+.day .n{font:600 1.15rem/1.8 var(--font-mono)}
+.day .dn{margin:0 0 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);font:600 .9rem var(--font-mono);cursor:pointer;background:var(--paper)}
+.chip input:checked + label{background:var(--ink);color:var(--paper)}
+.chip input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.chip.used label{opacity:.35;border-style:dashed}
+.res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
+.res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
+
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.fig{position:relative;margin:0;background:var(--bg);border-radius:4px;overflow:hidden}
+.fig .pic{display:block;width:100%;height:130px;object-fit:contain}
+.lt{position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--paper);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font:600 .85rem var(--font-mono)}
+.exrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mini{height:38px;width:auto;border-radius:3px;vertical-align:middle}
+.opts.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.opts.imgs .opt label{flex-direction:column;align-items:center;gap:6px;padding:8px}
+.opts.imgs .pic{width:100%;height:110px;object-fit:contain;background:var(--bg);border-radius:4px}
+@media (max-width:480px){.gallery{padding-inline:14px;gap:6px}.fig .pic{height:84px}.lt{width:24px;height:24px;font-size:.75rem}}
+footer{margin-top:24px;color:var(--muted);font-size:.8rem}
+@media (max-width:480px){
+  .q,.ex,.day{grid-template-columns:2.1rem minmax(0,1fr);padding-inline:14px}
+  .teil-h,.legend{padding-inline:14px}
+  .chip label{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+
+.workspace{max-width:1440px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);gap:18px;align-items:start}
+.video-column{position:sticky;top:104px;min-width:0;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px}
+.video-column h2{margin:0 0 4px;font-size:1.25rem}
+.video-column .hint{margin:0 0 13px;color:var(--muted);font-size:.88rem}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111827;border:1px solid var(--rule);overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-placeholder{display:grid;place-items:center;text-align:center;color:#fff;padding:24px;height:100%;font-size:.95rem}
+.video-placeholder b{display:block;font-size:1.2rem;margin-bottom:6px}
+.video-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.video-controls input{flex:1 1 220px;min-width:0;padding:11px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;font:inherit;font-size:16px}
+.video-controls button{font:600 .85rem var(--font-body);padding:9px 14px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:4px;cursor:pointer}
+.video-note{font-size:.78rem;color:var(--muted);margin:9px 0 0}
+.exam-column{min-width:0}
+.exam-column .wrap{width:100%}
+.exam-column .intro{margin-top:0}
+.exam-column .teil{margin-top:14px}
+.exam-column .result{margin-top:0;margin-bottom:14px}
+.exam-column .bar{display:none}
+.exam-column .progress{display:none}
+@media(max-width:900px){
+ .workspace{grid-template-columns:minmax(0,1fr);max-width:780px}
+ .video-column{position:static}
+}
+@media(min-width:901px){
+ .exam-column .q{padding:12px 14px}
+ .exam-column .teil-h{padding:13px 14px 10px}
+ .exam-column .gallery,.exam-column .legend{padding-inline:14px}
+ .exam-column .q .prompt{font-size:.94rem}
+}
+@media(max-width:480px){
+ .workspace{padding:0 10px;margin-top:12px;gap:12px}
+ .video-column{padding:12px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <div class="brand"><h1>Start Deutsch · A2 Hören Modelltest 179</h1><p>Watch the video and complete the answer sheet</p></div>
+  <div class="ctrl">
+    <span class="count" id="count">0 / 20</span>
+    <button class="btn primary" id="check" type="button">Check answers</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+</div><div class="progress"><i id="bar"></i></div></div>
+<div class="workspace">
+ <aside class="video-column" aria-label="Model test video player">
+  <h2>Watch the exam video</h2>
+  <p class="hint">Play the A2 Hören model test here, then mark your answers in the answer sheet beside it.</p>
+  <div class="video-frame" id="videoFrame">
+   <iframe src="https://www.youtube.com/embed/pufKhhIDvKk?rel=0" title="Start Deutsch A2 Hören Modelltest 179" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/pufKhhIDvKk" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">watch this video on YouTube</a>.</p>
+ </aside>
+ <main class="exam-column">
+
+
+<div class="wrap" id="root">
+  <div class="result" id="result" hidden></div>
+  <p class="intro">Play the audio and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the audio that decides each question.</p>
+  <div id="sheet"></div>
+  <footer>Start Deutsch · Modelltest 179. Key and evidence come from a transcript of the model-test audio. Unofficial practice material.</footer>
+</div>
+
+
+ </main>
+</div>
+<script>
+const SECTIONS=[
+ {id:1,title:'Teil 1',sub:'Fünf kurze Texte · Sie hören jeden Text zweimal · a, b oder c',time:'0:14',kind:'abc',qs:[
+  {n:1,q:'Herr Fichte…',o:{a:'findet moderne Kunst gut.',b:'interessiert sich nur für Fotos.',c:'geht in jede Ausstellung.'},k:'a',
+   why:'„Am besten gefallen mir die Kunst von heute und die Fotografie.“ Er mag auch Fotos, aber nicht nur. Als Kind ging er in „viele“ Museen, nicht in jede Ausstellung.'},
+  {n:2,q:'Das Wetter im Norden ist heute…',o:{a:'windig und nass.',b:'windig und warm.',c:'kühl und trocken.'},k:'a',
+   why:'„Es gibt schon am Morgen viel Regen und am Nachmittag kommt noch starker Westwind dazu.“ Warm und trocken ist es nur im Süden.'},
+  {n:3,q:'Das Abendessen beginnt erst um 19:00 Uhr, weil…',o:{a:'der Rinderbraten sehr lange dauert.',b:'der Koch heute nicht arbeiten konnte.',c:'die Gäste so lange im Rathaus waren.'},k:'b',
+   why:'„Das Abendessen gibt es heute erst um 19 Uhr. Leider ist unser Koch krank.“ Das Essen kommt aus der Rathaus-Küche.'},
+  {n:4,q:'Maria und Elisabeth…',o:{a:'fahren mit dem Zug.',b:'gehen zusammen nach Hause.',c:'nehmen am Bahnhof ein Verkehrsmittel.'},k:'c',
+   why:'„Ich hole dich morgen um 14.30 Uhr am Bahnhof ab. Wir fahren dann zusammen mit dem Bus nach Hause.“'},
+  {n:5,q:'Malte soll…',o:{a:'mit einem Freund Tennis spielen.',b:'an Tennisspielen teilnehmen.',c:'andere Spieler suchen.'},k:'b',
+   why:'„Mein Club organisiert am Wochenende eine Tennis-Veranstaltung für Spieler ab 18 Jahren. Wenn du willst, schicke ich dir per E-Mail alle wichtigen Informationen.“'}
+ ]},
+ {id:2,title:'Teil 2',sub:'Ein Gespräch · Sie hören den Text einmal · Wählen Sie für jede Person ein Bild (a–i), jeden Buchstaben nur einmal',time:'5:58',kind:'match',
+  ex:{day:'Peer',letter:'b'},
+  legend:{a:'Frau vor einer Bürotür',b:'Mann vor einem Fernseher',c:'Zwei Personen lesen zusammen in einem Buch',d:'Mann vor der Uni',e:'Frau liest ein Englischbuch',f:'Frau auf dem Fahrrad',g:'Mann harkt Laub im Park',h:'Mann kauft im Supermarkt ein',i:'Person mit Schutzbrille repariert ein Gerät'},
+  qs:[
+  {n:6,day:'Franziska',k:'e',why:'„Um 19 Uhr beginnt mein Englischkurs.“'},
+  {n:7,day:'Anna',k:'f',why:'„Die ist gerade mit dem Fahrrad zu ihrer Freundin Jutta gefahren und kommt erst spät am Abend zurück.“'},
+  {n:8,day:'Paul',k:'c',why:'„Ihr Mann Paul ist doch Lehrer und kann sich nachmittags und abends um die Kinder kümmern.“ Bild c zeigt eine Lernsituation.'},
+  {n:9,day:'Markus',k:'d',why:'„Nächstes Jahr geht der vielleicht nach Amerika. Man hat ihm eine Stelle an der Universität angeboten.“'},
+  {n:10,day:'Oliver',k:'h',why:'„Er ist aber gerade zum Einkaufen in die Stadt gefahren.“'}
+ ]},
+ {id:3,title:'Teil 3',sub:'Fünf kurze Gespräche · Sie hören jeden Text einmal · a, b oder c',time:'9:21',kind:'abc',qs:[
+  {n:11,q:'Was hat der Mann auf der Party gegessen?',img:'q11',o:{a:'Pizza',b:'Brötchen mit Schinken und Käse',c:'Teller mit einer hellen Speise (Fleischsalat)'},k:'c',
+   why:'„Pizza habe ich nicht gesehen.“ Die Brötchen „sahen gut aus“. Aber: „Und der Fleischsalat hat mir sofort gefallen. Also habe ich den genommen.“'},
+  {n:12,q:'Welches Kleid möchte die junge Frau?',img:'q12',o:{a:'Weißes Kleid mit roten Rosen',b:'Grünes Kleid mit kleinen Blumen',c:'Rotes Kleid mit Punkten'},k:'b',
+   why:'„Mir gefällt das Kleid mit den kleinen Blumen.“ Die Kleider mit Rosen und Punkten „könnten meiner Mutter gefallen“.'},
+  {n:13,q:'Wo findet das Konzert statt?',img:'q13',o:{a:'Im Park vor einem Schloss',b:'In einem Saal mit Publikum',c:'Auf einem Platz mit Statue'},k:'a',
+   why:'„Ich habe Konzertkarten für Samstag im Schlosspark.“ – „Da steht Schlosspark.“ Marktplatz und Rathaus waren nur der frühere Plan.'},
+  {n:14,q:'Wo macht Claudia ihre Ausbildung?',img:'q14',o:{a:'Im Restaurant',b:'Im Hotel (Eingangshalle)',c:'In der Großküche'},k:'a',
+   why:'„Das hat alles nicht geklappt. Aber jetzt bin ich in einem Restaurant. Die haben mich genommen.“ Hotel und Großküche haben nicht geklappt.'},
+  {n:15,q:'Was möchte Herr Bauer verkaufen?',img:'q15',o:{a:'Das Handy',b:'Den Computer',c:'Den Drucker'},k:'c',
+   why:'„Ich verkaufe nur meinen Drucker. Der Computer ist noch ziemlich neu.“ Das Handy will er nicht verkaufen.'}
+ ]},
+ {id:4,title:'Teil 4',sub:'Ein Interview · Sie hören den Text zweimal · Ja oder Nein',time:'13:33',kind:'yn',
+  ex:{n:0,text:'Alexander gehört zu der deutschen Skimannschaft.',a:'Ja'},
+  qs:[
+  {n:16,q:'Er hat schon als Kind Skifahren gelernt.',k:'J',why:'„Im Winter bin ich schon als kleiner Junge jedes Wochenende mit meinen Eltern Ski gefahren. Mit sechs Jahren habe ich einen Skilehrer bekommen.“'},
+  {n:17,q:'Er hat immer im Süden von Deutschland gewohnt.',k:'N',why:'„Nee, wir kommen aus Bonn. Als ich 14 war, sind wir in die Nähe von München gezogen.“'},
+  {n:18,q:'Die Woche in der Schweiz hat Alexander gefallen.',k:'J',why:'„Das war eine tolle Erfahrung. Ich habe andere Skifahrer getroffen, viel gelernt und viel Spaß gehabt.“'},
+  {n:19,q:'Alexander trainiert am liebsten allein.',k:'N',why:'„Ich arbeite jetzt mit der offiziellen Mannschaft. In der Gruppe werde ich im Skilaufen immer besser.“'},
+  {n:20,q:'Alexander ist im nächsten Jahr mit der Universität fertig.',k:'J',why:'„Ich studiere an der Uni. In zehn Monaten mache ich meinen Abschluss.“ Danach kann er „nächstes Jahr wieder mehr trainieren“.'}
+ ]}
+];
+const ALL=SECTIONS.flatMap(s=>s.qs.map(q=>({...q,sec:s})));
+const KEY='sd-a2-hoeren-modelltest-179-v1';
+let st={a:{},checked:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.a)st=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+
+const IMG={"q11-a": "img/q11-a.jpg", "q11-b": "img/q11-b.jpg", "q11-c": "img/q11-c.jpg", "q12-a": "img/q12-a.jpg", "q12-b": "img/q12-b.jpg", "q12-c": "img/q12-c.jpg", "q13-a": "img/q13-a.jpg", "q13-b": "img/q13-b.jpg", "q13-c": "img/q13-c.jpg", "q14-a": "img/q14-a.jpg", "q14-b": "img/q14-b.jpg", "q14-c": "img/q14-c.jpg", "q15-a": "img/q15-a.jpg", "q15-b": "img/q15-b.jpg", "q15-c": "img/q15-c.jpg", "t2-a": "img/t2-a.jpg", "t2-b": "img/t2-b.jpg", "t2-c": "img/t2-c.jpg", "t2-d": "img/t2-d.jpg", "t2-e": "img/t2-e.jpg", "t2-f": "img/t2-f.jpg", "t2-g": "img/t2-g.jpg", "t2-h": "img/t2-h.jpg", "t2-i": "img/t2-i.jpg"};
+const pic=(k,alt,cls)=>`<img class="${cls}" src="${IMG[k]}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+function render(){
+  $('#sheet').innerHTML=SECTIONS.map(s=>{
+    let h=`<section class="teil" aria-labelledby="h${s.id}"><div class="teil-h"><div><h2 id="h${s.id}">${s.title}</h2><p>${esc(s.sub)}</p></div><span class="t">Audio ab ${s.time}</span></div>`;
+    if(s.kind==='match'){
+      h+=`<div class="gallery" role="list" aria-label="Bilder a bis i">${'abcdefghi'.split('').map(l=>`<figure class="fig" role="listitem">${pic('t2-'+l,s.legend[l],'pic')}<b class="lt">${l}</b></figure>`).join('')}</div>`;
+      h+=`<div class="ex"><span class="n">Bsp.</span><span class="exrow"><b>${s.ex.day}</b> → ${pic('t2-'+s.ex.letter,s.legend[s.ex.letter],'mini')} <b>${s.ex.letter}</b></span></div>`;
+      h+=s.qs.map(q=>`<div class="day q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="dn">${q.day}<span class="tag"></span></p>
+        <div class="chips" role="radiogroup" aria-label="Aufgabe ${q.n}, ${q.day}">${'abcdefghi'.split('').map(l=>`<div class="chip" data-v="${l}"><input type="radio" name="q${q.n}" id="q${q.n}-${l}" value="${l}"><label for="q${q.n}-${l}">${l}</label></div>`).join('')}</div>
+        <p class="why"><em>Audio</em>${esc(q.why)}</p></div></div>`).join('');
+    }else{
+      if(s.kind==='yn')h+=`<div class="ex"><span class="n">Bsp.</span><span><b>${esc(s.ex.text)}</b> → ${s.ex.a}</span></div>`;
+      h+=s.qs.map(q=>{
+        const o=s.kind==='yn'?{J:'Ja',N:'Nein'}:q.o, im=!!q.img;
+        return `<div class="q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="prompt">${esc(q.q)}<span class="tag"></span></p>
+        <div class="opts${s.kind==='yn'?' row':''}${im?' imgs':''}" role="radiogroup" aria-label="Aufgabe ${q.n}">${Object.entries(o).map(([k,tx])=>`<div class="opt" data-v="${k}"><input type="radio" name="q${q.n}" id="q${q.n}-${k}" value="${k}"><label for="q${q.n}-${k}">${im?pic(q.img+'-'+k,tx,'pic'):''}<span class="bub">${s.kind==='yn'?(k==='J'?'✓':'✗'):k}</span>${im?'':`<span>${esc(tx)}</span>`}</label></div>`).join('')}</div>
+        <p class="why"><em>Audio</em>${esc(q.why)}</p></div></div>`}).join('');
+    }
+    return h+'</section>';
+  }).join('');
+}
+
+function sync(){
+  const root=$('#root');root.classList.toggle('res',st.checked);
+  const used=new Set(SECTIONS[1].qs.map(q=>st.a[q.n]).filter(Boolean));
+  let answered=0,correct=0;const per={};
+  ALL.forEach(q=>{
+    const el=$(`.q[data-n="${q.n}"]`),v=st.a[q.n];
+    if(v)answered++;
+    const ok=v===q.k;if(ok)correct++;
+    (per[q.sec.id]??=[0,0])[1]++;if(ok)per[q.sec.id][0]++;
+    el.querySelectorAll('input').forEach(i=>i.checked=(i.value===v));
+    el.querySelectorAll('[data-v]').forEach(c=>{
+      const k=c.dataset.v;
+      c.classList.toggle('key',st.checked&&k===q.k);
+      c.classList.toggle('wrong',st.checked&&k===v&&v!==q.k);
+      if(q.sec.kind==='match')c.classList.toggle('used',used.has(k)&&k!==v);
+    });
+    el.classList.remove('ok','bad','skip');
+    const tag=$('.tag',el);
+    if(st.checked){
+      el.classList.add(ok?'ok':v?'bad':'skip');
+      tag.textContent=ok?'richtig':v?'falsch':'offen';
+    }else tag.textContent='';
+  });
+  $('#count').textContent=`${answered} / 20`;
+  $('#bar').style.width=(answered/20*100)+'%';
+  $('#check').textContent=st.checked?'Keep practising':'Check answers';
+  const r=$('#result');r.hidden=!st.checked;
+  if(st.checked){
+    const pct=Math.round(correct/20*100),pass=pct>=60;
+    r.innerHTML=`<div class="score"><b>${correct}/20</b><span>${pct} %</span><span class="verdict ${pass?'pass':'fail'}">${pass?'Above the 60 % pass line':'Below the 60 % pass line'}</span></div>
+    <ul class="parts">${SECTIONS.map(s=>`<li>${s.title} <b>${per[s.id][0]}/${per[s.id][1]}</b></li>`).join('')}</ul>${answered<20?`<p style="margin:10px 0 0;color:var(--muted);font-size:.88rem">${20-answered} unanswered count as wrong.</p>`:''}`;
+  }
+}
+
+$('#sheet').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='radio')return;
+  const n=+t.name.slice(1),sec=ALL.find(q=>q.n===n).sec;
+  if(sec.kind==='match')for(const q of sec.qs)if(q.n!==n&&st.a[q.n]===t.value)delete st.a[q.n];
+  st.a[n]=t.value;save();sync();
+});
+$('#check').addEventListener('click',()=>{st.checked=!st.checked;save();sync();if(st.checked)window.scrollTo({top:0,behavior:'smooth'})});
+let armed=null;
+$('#reset').addEventListener('click',function(){
+  if(!armed){this.textContent='Really reset?';this.classList.add('danger');armed=setTimeout(()=>{armed=null;this.textContent='Reset';this.classList.remove('danger')},3500);return}
+  clearTimeout(armed);armed=null;this.textContent='Reset';this.classList.remove('danger');
+  st={a:{},checked:false};save();sync();window.scrollTo({top:0,behavior:'smooth'});
+});
+
+
+render();sync();
+</script>
+
+</body>
+</html>
