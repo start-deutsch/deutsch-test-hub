@@ -21,7 +21,7 @@ window.TESTS = [
     module: "Hören",
     date: "2026-12-07",
     youtube: "https://youtu.be/bcVZ4ti-WGA?si=jZ5iaiqSq-tHa3yD",
-    description: "Sample video entry. Add your YouTube link in tests/index.js.",
+    description: "Goethe A1 Hören Modelltest 01 mit Lösungen | German A1 Listening Test with answers! Prepare for the Goethe-Zertifikat A1 (Start Deutsch 1) exam with this German A1 listening model test. Practice your listening comprehension, understand spoken German, and check your answers with the solutions.",
   },
   {
     id: "a1-hören-modelltest-02",
