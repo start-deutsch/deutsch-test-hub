@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A2 Hören Antwortbogen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: one narrow exam sheet, a sticky control bar, four ruled sections with bubble-style answer marks. */
 :root{
@@ -114,6 +112,24 @@ section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule
 .res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
 .res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
 
+
+/* Two-column layout: video on the left, answer sheet on the right */
+:root{--red:#c8102e}
+.bar-in,.progress{max-width:1360px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1360px;margin:0 auto;padding-top:22px}
+.video-column{position:sticky;top:110px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:18px 20px 20px}
+.video-column h2{margin:0 0 6px;font:600 1.3rem/1.2 var(--font-body)}
+.video-column .hint{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-note{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+.exam-column{min-width:0}
+.exam-column .wrap{max-width:none}
+.exam-column .intro{margin-top:0}
+@media (max-width:900px){
+  .workspace{grid-template-columns:1fr;gap:16px}
+  .video-column{position:static}
+}
 footer{margin-top:24px;color:var(--muted);font-size:.8rem}
 @media (max-width:480px){
   .q,.ex,.day{grid-template-columns:2.1rem minmax(0,1fr);padding-inline:14px}
@@ -138,7 +154,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.8rem}
   <h2>Watch the exam video</h2>
   <p class="hint">Play the A2 Hören model test here, then mark your answers in the answer sheet beside it.</p>
   <div class="video-frame" id="videoFrame">
-   <iframe src="https://www.youtube.com/embed/mpVx-6dcnf0?rel=0" title="Start Deutsch A2 Hören Modelltest 179" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen></iframe>
+   <iframe src="https://www.youtube-nocookie.com/embed/mpVx-6dcnf0?rel=0" title="Start Deutsch A2 Hören Modelltest 179" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
   <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/mpVx-6dcnf0" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">watch this video on YouTube</a>.</p>
  </aside>
@@ -149,6 +165,8 @@ footer{margin-top:24px;color:var(--muted);font-size:.8rem}
   <p class="intro">Play the audio and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the audio that decides each question.</p>
   <div id="sheet"></div>
   <footer>Key and evidence taken from a transcript of the model-test audio. Teil 2 and Teil 3 picture options are described in words.</footer>
+</div>
+ </main>
 </div>
 
 <script>
