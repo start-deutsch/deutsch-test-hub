@@ -95,7 +95,7 @@ function examCard(e) {
     el("p", { class: "kicker" }, `Goethe ${e.level} · ${MODULES[e.module] || e.module}`),
     el("h3", {}, e.title),
     el("p", { class: "muted" }, e.description || "Interactive practice quiz"),
-    el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(e.id) }, "Start Practice"),
+    el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(String(e.id).normalize("NFC")) }, "Start Practice"),
   );
 }
 
