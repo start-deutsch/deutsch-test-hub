@@ -17,8 +17,9 @@
 <script>
   renderChrome("exams");
   const page = document.getElementById("page");
-  const id = new URLSearchParams(location.search).get("id");
-  const e = (window.EXAMS || []).find((x) => x.id === id);
+  const nfc = (s) => String(s || "").normalize("NFC");
+  const id = nfc(new URLSearchParams(location.search).get("id"));
+  const e = (window.EXAMS || []).find((x) => nfc(x.id) === id);
   if (!e) {
     page.append(el("h1", {}, "Practice exam not found"), el("p", {}, "This exam does not exist (or the link is old)."), el("a", { class: "btn primary", href: "exams.html" }, "See all practice exams"));
   } else {
@@ -34,8 +35,8 @@
     );
     if (e.page) {
       // Ready-made answer sheet page, shown inside the site.
-      page.style.maxWidth = "860px";
-      page.append(el("iframe", { class: "sheet-frame", src: e.page, title: e.title }));
+      page.style.maxWidth = "1440px";
+      page.append(el("iframe", { class: "sheet-frame", src: encodeURI(nfc(e.page)), title: e.title }));
     } else {
       const sheet = el("section", { class: "divider", id: "sheet" });
       page.append(sheet);
