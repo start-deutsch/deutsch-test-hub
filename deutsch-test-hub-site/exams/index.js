@@ -6,7 +6,7 @@
   id:          folder name, lowercase, no spaces, e.g. "a1-hoeren-exam-02"
   title:       shown on the site
   level:       "A1", "A2", "B1" or "B2"
-  module:      "hoeren", "lesen", "schreiben" or "sprechen"
+  module:      "Hören", "lesen", "schreiben" or "sprechen"
   date:        publish date as YYYY-MM-DD
   description: optional one-line text
   page:        optional. Path to a ready-made answer sheet HTML page, used instead of exam.js.
@@ -15,19 +15,18 @@
 */
 window.EXAMS = [
   {
-    id: "a2-hoeren-modelltest-179",
-    title: "A2 Hören Modelltest 179",
-    level: "A2",
-    module: "hoeren",
+    id: "a1-hören-modelltest-179",
+    title: "A1 Hören Modelltest 179",
+    level: "A1",
+    module: "Hören",
     date: "2026-12-07",
-    description: "Interactive answer sheet with 20 questions and the line from the audio for each answer",
-    page: "exams/a2-hoeren-modelltest-179/sheet.html", // ready-made answer sheet page (shown inside the site)
+    page: "exams/a1-hören-modelltest-179/index.html", // ready-made answer sheet page (shown inside the site)
   },
   {
     id: "a2-hoeren-modelltest-01",
     title: "A2 Hören Modelltest 01 (sample)",
     level: "A2",
-    module: "hoeren",
+    module: "hören",
     date: "2026-12-07",
     description: "Sample interactive practice quiz",
     test: "a2-hoeren-modelltest-01",
@@ -45,7 +44,7 @@ window.EXAMS = [
     id: "a1-hoeren-modelltest-01",
     title: "A1 Hören Modelltest 01 (sample)",
     level: "A1",
-    module: "hoeren",
+    module: "hören",
     date: "2026-12-05",
     description: "Sample interactive practice quiz",
     test: "a1-hoeren-modelltest-01",
