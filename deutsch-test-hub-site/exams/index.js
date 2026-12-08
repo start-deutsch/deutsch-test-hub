@@ -3,7 +3,7 @@
   Every exam needs a folder with the same name as its "id" inside the exams folder,
   containing an exam.js file with the questions (copy exams/_template).
 
-  id:          folder name, lowercase, no spaces, e.g. "a1-hoeren-exam-02"
+  id:          folder name, lowercase, no spaces, e.g. "a1-hören-exam-02"
   title:       shown on the site
   level:       "A1", "A2", "B1" or "B2"
   module:      "Hören", "lesen", "schreiben" or "sprechen"
