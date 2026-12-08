@@ -20,7 +20,7 @@ window.EXAMS = [
     level: "A2",
     module: "horen",
     date: "2026-12-08",
-    description: "Interactive answer sheet with 20 questions and the line from the audio for each answer",
+    description: "Play the video and mark one answer per question. Your marks are kept in this browser. Check answers shows the key and your score.",
     page: "exams/a2-horen-modelltest-179/index.html", // ready-made answer sheet page (shown inside the site)
   },
   {
