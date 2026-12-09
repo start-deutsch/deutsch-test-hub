@@ -46,6 +46,14 @@
       </section>
     </div>
 
+    <section class="panel latest-practice" aria-labelledby="practice-title">
+      <div class="panel-head">
+        <h2 id="practice-title">Latest Practice Exam</h2>
+        <a href="exams.html" class="more">View All Practice Exams ›</a>
+      </div>
+      <div class="grid latest-practice-grid" id="latest-practice"></div>
+    </section>
+
     <section class="explore" aria-labelledby="explore-title">
       <h2 id="explore-title">Explore Model Tests</h2>
       <p class="muted">Choose your level and start practicing.</p>
@@ -97,6 +105,12 @@
   const latestEl = document.getElementById("latest");
   if (latest.length) latest.forEach((t) => latestEl.append(testCard(t)));
   else latestEl.append(el("div", { class: "empty" }, "New tests are coming soon."));
+
+  // Latest Practice Exam: newest practice exams first
+  const latestPractice = all.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 3);
+  const latestPracticeEl = document.getElementById("latest-practice");
+  if (latestPractice.length) latestPractice.forEach((exam) => latestPracticeEl.append(examCard(exam)));
+  else latestPracticeEl.append(el("div", { class: "empty" }, "New practice exams are coming soon."));
 
   // Explore Model Tests: level pills + up to 6 cards
   const pills = document.getElementById("pills"), grid = document.getElementById("explore"), moreRow = document.getElementById("explore-more");
