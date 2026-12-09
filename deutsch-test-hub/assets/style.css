@@ -140,10 +140,7 @@ body { background: #edf0f5; }
 .brand-text { font-size: 1.22rem; }
 .head-search { margin-left: 4px; }
 main > .hero { position: relative; overflow: hidden; color: #fff; padding: 36px 0 84px;
-  background:
-    linear-gradient(90deg, rgba(14, 33, 74, 0.98) 0%, rgba(22, 54, 109, 0.94) 48%, rgba(30, 69, 119, 0.42) 72%, rgba(30, 69, 119, 0.12) 100%),
-    url("hero.jpg") right 10% / auto 140% no-repeat,
-    #183767; }
+  background: linear-gradient(120deg, #0e214a 0%, #16366d 55%, #3b5f93 100%); }
 .hero .flag { display: none; }
 .hero-inner { position: relative; }
 .hero-inner { max-width: 1280px; }
