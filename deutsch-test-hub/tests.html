@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<title>Model Tests – Deutsch Test Hub</title>
+<meta name="description" content="All Goethe A1, A2, B1 and B2 model tests. Filter by level and module.">
+<!-- AdSense: paste your AdSense code snippet here after approval -->
+</head>
+<body>
+<main class="wrap">
+  <h1>Model Tests</h1>
+  <p class="muted" style="margin-bottom:16px">Model test videos for every level and module.</p>
+  <form class="filters" id="filters" role="search">
+    <label>Search<input type="search" id="f-q" placeholder="e.g. Modelltest 02" maxlength="60"></label>
+    <label>Level<select id="f-level"><option value="">All levels</option></select></label>
+    <label>Module<select id="f-module"><option value="">All modules</option></select></label>
+    <button type="button" class="btn" id="f-reset">Reset</button>
+  </form>
+  <p class="muted" id="count" aria-live="polite"></p>
+  <div class="grid" id="list" style="margin-top:12px"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="tests/index.js"></script>
+<script>
+  renderChrome("tests");
+  const q = document.getElementById("f-q"), lv = document.getElementById("f-level"), md = document.getElementById("f-module");
+  LEVELS.forEach((l) => lv.append(el("option", { value: l }, "Goethe " + l)));
+  Object.entries(MODULES).forEach(([k, v]) => md.append(el("option", { value: k }, v)));
+  const params = new URLSearchParams(location.search);
+  if (params.get("q")) q.value = params.get("q").slice(0, 60);
+  if (LEVELS.includes(params.get("level"))) lv.value = params.get("level");
+  if (MODULES[params.get("module")]) md.value = params.get("module");
+  const list = document.getElementById("list"), count = document.getElementById("count");
+  function draw() {
+    const term = q.value.trim().toLowerCase();
+    const rows = sortedTests().filter((t) => (!lv.value || t.level === lv.value) && (!md.value || t.module === md.value) && (!term || (t.title + " " + (t.description || "")).toLowerCase().includes(term)));
+    list.replaceChildren(...(rows.length ? rows.map(testCard) : [el("div", { class: "empty" }, "No tests match your filters.")]));
+    count.textContent = rows.length + (rows.length === 1 ? " test" : " tests");
+    const p = new URLSearchParams(); if (lv.value) p.set("level", lv.value); if (md.value) p.set("module", md.value);
+    history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+  }
+  [q, lv, md].forEach((x) => x.addEventListener("input", draw));
+  document.getElementById("f-reset").addEventListener("click", () => { q.value = lv.value = md.value = ""; draw(); });
+  draw();
+</script>
+</body>
+</html>
