@@ -22,6 +22,8 @@
   const e = (window.EXAMS || []).find((x) => nfc(x.id) === id);
   if (!e) {
     page.append(el("h1", {}, "Practice exam not found"), el("p", {}, "This exam does not exist (or the link is old)."), el("a", { class: "btn primary", href: "exams.html" }, "See all practice exams"));
+  } else if (e.page) {
+    location.replace(encodeURI(nfc(e.page)));
   } else {
     document.title = e.title + " – Deutsch Test Hub";
     const video = e.test && (window.TESTS || []).find((t) => t.id === e.test);
@@ -33,19 +35,13 @@
         video ? el("p", { class: "linkrow" }, el("a", { class: "btn", href: "test.html?id=" + encodeURIComponent(video.id) }, "Watch the model test video")) : null,
       ),
     );
-    if (e.page) {
-      // Ready-made answer sheet page, shown inside the site.
-      page.style.maxWidth = "1440px";
-      page.append(el("iframe", { class: "sheet-frame", src: encodeURI(nfc(e.page)), title: e.title }));
-    } else {
-      const sheet = el("section", { class: "divider", id: "sheet" });
-      page.append(sheet);
-      const s = document.createElement("script");
-      s.src = "exams/" + encodeURIComponent(e.id) + "/exam.js";
-      s.onload = () => renderSheet(sheet, window.TEST_DATA);
-      s.onerror = () => sheet.append(el("div", { class: "notice error" }, "The answer sheet could not be loaded."));
-      document.head.append(s);
-    }
+    const sheet = el("section", { class: "divider", id: "sheet" });
+    page.append(sheet);
+    const s = document.createElement("script");
+    s.src = "exams/" + encodeURIComponent(e.id) + "/exam.js";
+    s.onload = () => renderSheet(sheet, window.TEST_DATA);
+    s.onerror = () => sheet.append(el("div", { class: "notice error" }, "The answer sheet could not be loaded."));
+    document.head.append(s);
     page.append(el("p", { style: "margin-top:28px" }, el("a", { href: "exams.html?level=" + e.level }, "← More Goethe " + e.level + " practice exams")));
   }
 </script>

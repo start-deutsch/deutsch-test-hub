@@ -9,7 +9,7 @@
   module:      "Hören", "lesen", "schreiben" or "sprechen"
   date:        publish date as YYYY-MM-DD
   description: optional one-line text
-  page:        optional. Path to a ready-made answer sheet HTML page, used instead of exam.js.
+  page:        optional. Path to a standalone ready-made answer sheet HTML page, used instead of exam.js.
   test:        optional. The id of the matching model test video in tests/index.js.
                When set, the exam page shows a "Watch the model test video" link.
 */
@@ -21,7 +21,7 @@ window.EXAMS = [
     module: "Hören",
     date: "2026-12-08",
     description: "Interactive online exam.",
-    page: "exams/a2-horen-01/index.html", // ready-made answer sheet page (shown inside the site)
+    page: "exams/a2-horen-01/index.html", // ready-made answer sheet page
   },
   {
     id: "a2-horen-02",
