@@ -15,6 +15,16 @@
 */
 window.EXAMS = [
   {
+    id: "a1-horen-10",
+    title: "A1 Hören Modelltest 10",
+    level: "A1",
+    module: "hoeren",
+    date: "2026-12-20",
+    description: "Interactive online exam.",
+    page: "exams/a1-horen-10/index.html",
+    test: "a1-hoeren-modelltest-10",
+  },
+  {
     id: "a2-horen-modelltest-01",
     title: "A2 Hören Modelltest 01",
     level: "A2",
