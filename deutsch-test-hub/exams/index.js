@@ -52,21 +52,12 @@ window.EXAMS = [
     page: "exams/a2-horen-02/index.html",
   },
   {
-    id: "a2-horen-modelltest-01",
+    id: "a2-horen-01",
     title: "A2 Hören Modelltest 01",
     level: "A2",
     module: "hoeren",
-    date: "2026-12-08",
+    date: "2026-11-18",
     description: "Interactive online exam.",
     page: "exams/a2-horen-01/index.html", // ready-made answer sheet page
-  },
-  {
-    id: "a2-lesen-modelltest-02",
-    title: "A2 Lesen Modelltest 02",
-    level: "A2",
-    module: "lesen",
-    date: "2026-12-16",
-    description: "Interactive online exam.",
-    page: "exams/a2-lesen-02/index.html",
   },
 ];
