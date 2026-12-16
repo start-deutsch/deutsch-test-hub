@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A2 Hören Modelltest 01</title>
+<title>A2 Hören Antwortbogen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: one narrow exam sheet, a sticky control bar, four ruled sections with bubble-style answer marks. */
 :root{
@@ -112,9 +114,6 @@ section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule
 .res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
 .res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
 
-
-/* Two-column layout: video on the left, answer sheet on the right */
-:root{--red:#c8102e}
 .bar-in,.progress{max-width:1360px}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1360px;margin:0 auto;padding-top:22px}
 .video-column{position:sticky;top:110px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:18px 20px 20px}
@@ -126,6 +125,7 @@ section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule
 .exam-column{min-width:0}
 .exam-column .wrap{max-width:none}
 .exam-column .intro{margin-top:0}
+.exam-column .teil{margin-top:0}
 @media (max-width:900px){
   .workspace{grid-template-columns:1fr;gap:16px}
   .video-column{position:static}
@@ -142,8 +142,8 @@ footer{margin-top:24px;color:var(--muted);font-size:.8rem}
 <body>
 
 <div class="bar"><div class="bar-in">
-  <div class="brand"><h1>Deutsch Test Hub · A2 Hören · Modelltest 01</h1><p>Goethe Start Deutsch A2 · Hören · Modelltest · 20 Aufgaben · Antwortbogen</p></div>
-  <div class="ctrl"> 
+  <div class="brand"><h1>Goethe A2 · Hören · Modelltest 01</h1><p>Modelltest · 20 Aufgaben · Antwortbogen</p></div>
+  <div class="ctrl">
     <span class="count" id="count">0 / 20</span>
     <button class="btn primary" id="check" type="button">Check answers</button>
     <button class="btn" id="reset" type="button">Reset</button>
@@ -156,67 +156,66 @@ footer{margin-top:24px;color:var(--muted);font-size:.8rem}
   <div class="video-frame" id="videoFrame">
    <iframe src="https://www.youtube-nocookie.com/embed/W8CcbNrpbaM?rel=0" title="Start Deutsch A2 Hören Modelltest 179" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
-  <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/W8CcbNrpbaM" target="_blank" rel="noopener noreferrer" style="color:var(--red);font-weight:700">watch this video on YouTube</a>.</p>
+  <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/W8CcbNrpbaM" target="_blank" rel="noopener noreferrer" style="color:var(--bad);font-weight:700">watch this video on YouTube</a>.</p>
  </aside>
  <main class="exam-column">
-
 <div class="wrap" id="root">
   <div class="result" id="result" hidden></div>
-  <p class="intro">Play the video and mark one answer per question. Your marks are kept in this browser. Check answers shows the key and your score.</p>
+  <p class="intro">Play the video and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the audio that decides each question.</p>
   <div id="sheet"></div>
-  <footer>Key and evidence taken from a transcript of the model-test audio. Teil 2 and Teil 3 picture options are described in words.</footer>
+  <footer>Goethe A2 Hören Modelltest 01. The key follows the Lösungen slide at the end of the video. Unofficial practice material.</footer>
 </div>
  </main>
 </div>
 
 <script>
 const SECTIONS=[
- {id:1,title:'Teil 1',sub:'Fünf kurze Texte · Sie hören jeden Text zweimal · a, b oder c',time:'0:06',kind:'abc',qs:[
-  {n:1,q:'Welche Frage soll man beantworten?',o:{a:'Welche Schauspieler spielen im Film?',b:'Wie heißt der Sänger / die Sängerin?',c:'Wie heißt der Film?'},k:'b',
-   why:'„Den Film und die Schauspieler kennen wir alle. Aber wer singt die Filmmusik?“'},
-  {n:2,q:'Wie kann man heute zum Bahnhof fahren?',o:{a:'vom Stadion mit der S-Bahn',b:'von der Messe mit der U-Bahn',c:'vom Stadtbad mit dem Bus 27'},k:'b',
-   why:'„Sie können aber von der Messe mit der U-Bahn direkt dorthin kommen.“ Bus 27 fährt nicht, die S-Bahn nur bis zum Stadion.'},
-  {n:3,q:'Was möchte Stefanie machen?',o:{a:'mit Tina ins Kino gehen',b:'mit Tina im Garten grillen',c:'Tina zu ihrem Geburtstag einladen'},k:'b',
-   why:'„Deshalb habe ich gedacht, dass wir doch lieber grillen. Wir treffen uns bei mir im Garten.“ Tobias hat Geburtstag, nicht Tina.'},
-  {n:4,q:'Wo findet das Konzert statt?',o:{a:'um 18 Uhr in der Messe',b:'um 19 Uhr im Fußballstadion',c:'um 17 Uhr am Bahnhof'},k:'b',
-   why:'„Es beginnt um 19 Uhr im Fußballstadion.“ Um 17 Uhr fahren nur die Busse vom Bahnhof ab.'},
-  {n:5,q:'Wie wird das Wetter morgen im Osten von Deutschland?',o:{a:'Es gibt Wolken und Regen.',b:'Es ist sonnig, aber es gibt Gewitter.',c:'Die Sonne scheint und es ist warm.'},k:'a',
-   why:'Heute (Samstag) scheint im Osten die Sonne. Morgen (Sonntag): „Der Wind bringt die Wolken nach Ostdeutschland… es regnet fast den ganzen Tag.“'}
+ {id:1,title:'Teil 1',sub:'Fünf kurze Texte · Sie hören jeden Text zweimal · a, b oder c',time:'0:01',kind:'abc',qs:[
+  {n:1,q:'Wie kann man 50 Euro gewinnen?',o:{a:'Man muss am Wochenende Radio Pop FM hören.',b:'Man muss eine E-Mail schreiben.',c:'Man muss am Telefon seinen Musikwunsch sagen.'},k:'a',
+   why:'„Sie müssen nur drei Fragen zu Pop und Rockmusik richtig beantworten… Hören Sie jeden Samstag und Sonntag zwischen 13 und 18 Uhr Radio Pop FM…“'},
+  {n:2,q:'Wie wird das Wetter in Norddeutschland?',o:{a:'Die Sonne scheint.',b:'Es regnet.',c:'Es gibt Schnee.'},k:'c',
+   why:'„Im Norden Deutschlands allerdings schneit es noch einmal.“'},
+  {n:3,q:'Was möchte Anne tun?',o:{a:'Ihre Freundin besuchen.',b:'Tanzen gehen.',c:'Ein Buch lesen.'},k:'a',
+   why:'„Ich kann aber zu dir kommen. Vielleicht brauchst du etwas.“'},
+  {n:4,q:'Was sagt die Frau von der Sprachschule?',o:{a:'Die Schule hat eine neue Adresse',b:'Es gibt keine freien Plätze mehr.',c:'Der Kurs fängt später an.'},k:'a',
+   why:'„Wir sind umgezogen. Die Sprachschule ist jetzt in der Königsstraße 14 gegenüber vom Bahnhof.“'},
+  {n:5,q:'Wie kommt man heute zum Hauptbahnhof?',o:{a:'Mit der Straßenbahn.',b:'Mit der Straßenbahn und dem Bus.',c:'Nur zu Fuß.'},k:'b',
+   why:'„Fahrgäste zum Hauptbahnhof, bitte nehmen Sie die Straßenbahn bis zum Theaterplatz. Dort stehen Busse bereit, die Sie zum Hauptbahnhof bringen.“'}
  ]},
- {id:2,title:'Teil 2',sub:'Ein Gespräch · Sie hören den Text einmal · Bild a–i, jeden Buchstaben nur einmal',time:'8:17',kind:'match',
-  ex:{day:'Montag',letter:'e',text:'Geschenke kaufen im Einkaufszentrum'},
-  legend:{a:'Spaziergang im Schnee',b:'Weihnachtsbaum schmücken',c:'Weihnachtskonzert',d:'Weihnachtsmarkt',e:'Einkaufen im Einkaufszentrum',f:'Zusammen kochen',g:'Kleid anprobieren',h:'Zu Hause lesen und entspannen',i:'Besuch der Eltern'},
+ {id:2,title:'Teil 2',sub:'Ein Gespräch · Sie hören den Text einmal · Bild a–i, jeden Buchstaben nur einmal',time:'7:53',kind:'match',
+  ex:{day:'Annette',letter:'f',text:'Kurs Fotografieren (Kamera auf Stativ)'},
+  legend:{a:'Schreibwerkstatt / Texte am Laptop schreiben',b:'Malkurs (Staffelei und Farbpalette)',c:'Internetkurs (Laptops und Weltkugel)',d:'Theaterkurs (Theatermasken und Bühne)',e:'Kochkurs (Kochen am Herd)',f:'Fotografieren (Kamera auf Stativ)',g:'Musikinstrument lernen (Klavier)',h:'Gesang / Chor (Sängerinnen und Sänger)',i:'Computerreparatur (PC mit Werkzeug)'},
   qs:[
-  {n:6,day:'Dienstag',k:'c',why:'„Das Konzert ist am Dienstag.“'},
-  {n:7,day:'Mittwoch',k:'b',why:'„Wir wollten am Donnerstag den Weihnachtsbaum schmücken. Na gut, dann müssen wir das am Mittwoch machen.“'},
-  {n:8,day:'Donnerstag',k:'i',why:'„Am Donnerstag besuchen uns deine Eltern.“'},
-  {n:9,day:'Freitag',k:'f',why:'„Ich muss am Freitag doch das Essen kochen.“ – „Dann helfe ich dir dabei und wir bleiben zuhause.“'},
-  {n:10,day:'Samstag',k:'h',why:'„Dann bleiben wir Samstag gemütlich zuhause und lesen.“'}
+  {n:6,day:'Thomas',k:'a',why:'„Und Thomas interessiert sich für die Schreibwerkstatt… hier lernt man, wie man Geschichten und Texte schreibt.“'},
+  {n:7,day:'Martin',k:'d',why:'„Martin wollte sich eigentlich auch anmelden, aber dann hat er doch den Theaterkurs gewählt.“'},
+  {n:8,day:'Sarah',k:'i',why:'„…einen Kurs, in dem sie lernt, was sie machen kann, wenn ihr Computer kaputt ist.“'},
+  {n:9,day:'Erik',k:'g',why:'„Gitarre kann ich ja schon, aber ich möchte gerne auch mal ein anderes Instrument lernen.“'},
+  {n:10,day:'Julia',k:'e',why:'„Ich denke, ich möchte mal lernen, wie man ein richtig gutes Essen macht.“'}
  ]},
- {id:3,title:'Teil 3',sub:'Fünf kurze Gespräche · Sie hören jeden Text einmal · a, b oder c',time:'11:24',kind:'abc',qs:[
-  {n:11,q:'Was bestellt die Frau?',o:{a:'Lammkotelett mit grünen Bohnen und Kartoffeln',b:'Schnitzel mit Pommes und Champignons',c:'Schnitzel mit Pommes und grünen Bohnen'},k:'b',
-   why:'„Doch lieber das Schnitzel mit Pommes.“ Als Beilage: „Ich nehme die Champignons.“'},
-  {n:12,q:'Wo treffen sich die beiden Personen?',o:{a:'An der Rezeption',b:'Im Restaurant',c:'Bei den Aufzügen'},k:'a',
-   why:'„Warten Sie einfach an der Rezeption auf mich. Ich hole Sie an der Rezeption ab.“'},
-  {n:13,q:'Was ist das Problem?',o:{a:'Roter Tisch, blaues Regal: die Farben sind falsch',b:'Blauer Tisch, rotes Regal: alles in Ordnung',c:'Blauer Tisch, rotes Regal: der Tisch ist kaputt'},k:'c',
-   why:'„Die Farbe ist richtig und alle Teile sind da, aber der Tisch ist kaputt.“'},
-  {n:14,q:'Welches Gerät kauft der Mann?',o:{a:'Weißes Smartphone (kleines Display)',b:'Tablet (schwarz)',c:'Graues Smartphone (größeres Display)'},k:'a',
-   why:'„Das graue Smartphone gefällt mir nicht so gut. Ich finde das weiße besser. Das nehme ich.“'},
-  {n:15,q:'Wann hat der Mann einen Termin?',o:{a:'Montag, 08. August · 11 Uhr Frau Meier',b:'Dienstag, 09. August · 11 Uhr Frau Meier',c:'Donnerstag, 11. August · 11 Uhr Frau Meier'},k:'b',
-   why:'Montag passt nicht. „Dienstag passt mir auch sehr gut.“ (Dienstag um 11 Uhr)'}
+ {id:3,title:'Teil 3',sub:'Fünf kurze Gespräche · Sie hören jeden Text einmal · a, b oder c',time:'10:55',kind:'abc',qs:[
+  {n:11,q:'Was möchte John trinken?',o:{a:'Kaffee',b:'Apfelsaft / Limo',c:'Bier'},k:'b',
+   why:'„Nein, dann lieber einen Apfelsaft. Ein Bier vielleicht später.“'},
+  {n:12,q:'Wie wird das Wetter am Wochenende?',o:{a:'Regen',b:'Sonne und Wolken',c:'Nur Wolken'},k:'b',
+   why:'„Im Wetterbericht haben sie gesagt, dass die Sonne scheint, es aber auch immer wieder Wolken gibt. Es regnet nicht.“'},
+  {n:13,q:'Wie kommt der Mann zur Arbeit?',o:{a:'Mit dem Auto',b:'Mit dem Fahrrad',c:'Mit dem Bus'},k:'c',
+   why:'„Ich möchte eigentlich mein Fahrrad nehmen, aber der Weg ist zu weit, also nehme ich den Bus.“'},
+  {n:14,q:'Was hat die Frau vergessen?',o:{a:'Die Unterschrift auf dem Vertrag',b:'Den Mietvertrag / Schlüssel',c:'Die Möbel zu bestellen'},k:'a',
+   why:'„Könnten Sie aber noch einmal bei mir vorbeikommen? Auf dem Vertrag fehlt noch Ihre Unterschrift.“'},
+  {n:15,q:'Was ist kaputt?',o:{a:'Das Fenster',b:'Der Aufzug',c:'Die Heizung'},k:'b',
+   why:'„Ja, der Aufzug funktioniert immer noch nicht.“'}
  ]},
- {id:4,title:'Teil 4',sub:'Ein Interview · Sie hören den Text zweimal · Ja oder Nein',time:'17:36',kind:'yn',
-  ex:{n:0,text:'Cem ist in der Türkei geboren.',a:'Ja'},
+ {id:4,title:'Teil 4',sub:'Ein Interview · Sie hören den Text zweimal · Ja oder Nein',time:'15:44',kind:'yn',
+  ex:{n:0,text:'Herr Hermann findet das Angebot an Verkehrsmitteln gut.',a:'Ja'},
   qs:[
-  {n:16,q:'Cem hat Deutsch von seinen Eltern gelernt.',k:'N',why:'„Zu Hause haben wir nur Türkisch gesprochen. Aber in der Grundschule habe ich schnell Deutsch gelernt.“'},
-  {n:17,q:'Er hat Geige gespielt.',k:'N',why:'„Ich habe Gitarre in einer Band gespielt.“ Die Eltern wollten, dass er Geige spielt.'},
-  {n:18,q:'Cem spielt oft mit seiner Band.',k:'J',why:'„Ich übe jeden Tag mit meiner Band, wenn ich neben der Arbeit Zeit finde.“'},
-  {n:19,q:'Die Arbeit als Elektriker gefällt Cem.',k:'N',why:'„Ich habe eine Ausbildung zum Elektriker gemacht, aber das macht mir keinen Spaß.“'},
-  {n:20,q:'Er will Musik studieren.',k:'J',why:'„Deshalb möchte ich nächstes Jahr ein Studium an der Musikhochschule beginnen.“'}
+  {n:16,q:'Herr Hermann fährt mit dem Bus zur Arbeit.',k:'N',why:'„Aber für die Arbeit brauche ich mein Auto. In meinem Job bin ich viel unterwegs und muss Kunden besuchen.“'},
+  {n:17,q:'In der Freizeit benutzt er sein Auto nicht oft.',k:'J',why:'„Ich nehme nur mein Auto, wenn ich am Wochenende weiter wegfahren möchte und wenn das Wetter schlecht ist. Sonst mache ich alles mit dem Fahrrad.“'},
+  {n:18,q:'Herr Hermann findet Radfahren in der Stadt nicht gefährlich.',k:'J',why:'„Ich finde, dass das besser geworden ist. Man hat viele neue Fahrradwege gebaut. Natürlich muss man vorsichtig fahren, nie ohne Licht. Dann kann auch nichts passieren.“'},
+  {n:19,q:'Herr Hermann ist auch als Jugendlicher schon gern Fahrrad gefahren.',k:'N',why:'„Mit 18 Jahren war das Auto das Wichtigste in meinem Leben. Fahrradfahren war damals einfach nicht in Mode.“'},
+  {n:20,q:'Sein Sohn hat ein Motorrad zum Geburtstag bekommen.',k:'N',why:'„Sein großer Wunsch ist aber ein eigenes Motorrad. Na ja, da muss Papa noch ein wenig Geld verdienen.“'}
  ]}
 ];
 const ALL=SECTIONS.flatMap(s=>s.qs.map(q=>({...q,sec:s})));
-const KEY='a2-hoeren-antwortbogen-v1';
+const KEY='a2-hoeren-201-antwortbogen-v1';
 let st={a:{},checked:false};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.a)st=r}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
