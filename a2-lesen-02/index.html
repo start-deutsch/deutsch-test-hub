@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>A2 Lesen Antwortbogen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one narrow exam sheet, a sticky control bar, ruled sections with bubble-style answer marks. */
+:root{
+  --bg:#E9ECF2; --paper:#FBFBFD; --ink:#16203A; --muted:#566079; --rule:#CBD1DE;
+  --mark:#F2C233; --ok:#157345; --ok-bg:#DDF1E6; --bad:#B8342A; --bad-bg:#F9E0DD; --skip-bg:#FFF4D1;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.wrap{max-width:780px;margin:0 auto}
+.workspace{max-width:1440px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+.video-column{position:sticky;top:104px;min-width:0;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px}
+.video-column h2{margin:0 0 4px;font:600 1.25rem/1.2 var(--font-body)}
+.video-column .hint{margin:0 0 13px;color:var(--muted);font-size:.88rem}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111827;border:1px solid var(--rule);overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-column .video-note{margin:10px 0 0;color:var(--muted);font-size:.82rem}
+.exam-column{min-width:0}
+.exam-column .wrap{width:100%;max-width:none}
+.exam-column .intro{margin-top:0}
+.exam-column .teil{margin-top:14px}
+.exam-column .result{margin-top:0;margin-bottom:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{min-width:0}
+.brand h1{margin:0;font:600 1.05rem/1.2 var(--font-body);letter-spacing:.01em}
+.brand p{margin:2px 0 0;font:500 .72rem/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{font:600 .85rem var(--font-mono);font-variant-numeric:tabular-nums;padding-right:4px}
+button.btn{font:600 .85rem var(--font-body);padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button.btn.primary{background:var(--ink);color:var(--paper)}
+button.btn:hover{background:var(--mark);color:#16203A;border-color:var(--ink)}
+button.btn.danger{border-color:var(--bad);color:var(--bad)}
+button.btn.danger:hover{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.progress{height:4px;background:var(--rule);margin-top:10px;max-width:1440px;margin-inline:auto}
+.progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
+
+.result{margin:20px 0 0;padding:18px 20px;border:2px solid var(--ink);background:var(--paper)}
+.result[hidden]{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.score b{font:600 2.6rem/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.score span{color:var(--muted);font-size:.95rem}
+.verdict{font-weight:600}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;padding:0;list-style:none;font:500 .82rem var(--font-mono);font-variant-numeric:tabular-nums}
+.parts li{color:var(--muted)} .parts b{color:var(--ink)}
+
+.intro{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink)}
+.teil-h{padding:16px 20px 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.teil-h h2{margin:0;font:600 1.3rem/1.2 var(--font-body)}
+.teil-h p{margin:0;font-size:.88rem;color:var(--muted)}
+.teil-h .t{font:500 .75rem var(--font-mono);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+
+.q{padding:16px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.q:last-child{border-bottom:0}
+.q .n{font:600 1.15rem/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.q .body{min-width:0}
+.q .prompt{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.q.ok{background:var(--ok-bg)} .q.bad{background:var(--bad-bg)} .q.skip{background:var(--skip-bg)}
+.q .tag{display:none;font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.res .q.ok .tag,.res .q.bad .tag,.res .q.skip .tag{display:inline}
+.q.ok .tag{color:var(--ok)} .q.bad .tag{color:var(--bad)} .q.skip .tag{color:var(--muted)}
+
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid transparent;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}
+.opt label:hover{border-color:var(--rule)}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 .8rem var(--font-mono);text-transform:lowercase;background:var(--paper);color:var(--ink)}
+.opt input:checked + label .bub{background:var(--ink);color:var(--paper)}
+.opt input:checked + label{border-color:var(--ink)}
+.opt input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.res .opt.key label{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.res .opt.key .bub{border-color:var(--ok);background:var(--ok);color:#fff}
+.res .opt.wrong label{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.res .opt.wrong .bub{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts.row .opt{flex:1 1 140px}
+
+.why{display:none;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ink);background:var(--bg);font-size:.88rem;color:var(--ink)}
+.why em{font-style:normal;color:var(--muted);font-family:var(--font-mono);font-size:.74rem;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.res .why{display:block}
+
+.ex{padding:14px 20px;border-bottom:1px dashed var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px;color:var(--muted);font-size:.92rem}
+.ex .n{font:600 .75rem/1.9 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.ex b{color:var(--ink)}
+
+.legend{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;list-style:none;font-size:.86rem}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend b{font:600 .85rem var(--font-mono);flex:none;width:1.2em}
+.legend span{min-width:0;overflow-wrap:anywhere}
+.day{padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.day:last-child{border-bottom:0}
+.day .n{font:600 1.15rem/1.8 var(--font-mono)}
+.day .dn{margin:0 0 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);font:600 .9rem var(--font-mono);cursor:pointer;background:var(--paper)}
+.chip input:checked + label{background:var(--ink);color:var(--paper)}
+.chip input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.chip.used label{opacity:.35;border-style:dashed}
+.res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
+.res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
+
+footer{margin-top:24px;color:var(--muted);font-size:.8rem}
+@media (max-width:480px){
+  .q,.ex,.day{grid-template-columns:2.1rem minmax(0,1fr);padding-inline:14px}
+  .teil-h,.legend{padding-inline:14px}
+  .chip label{width:40px;height:40px}
+}
+@media (max-width:900px){
+  .workspace{grid-template-columns:minmax(0,1fr);max-width:780px;margin-top:12px}
+  .video-column{position:static}
+}
+@media (max-width:480px){
+  .workspace{padding:0 10px;gap:12px}
+  .video-column{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.fig{position:relative;margin:0;background:var(--bg);border-radius:4px;overflow:hidden}
+.fig .pic{display:block;width:100%;height:auto;aspect-ratio:455/235;object-fit:cover}
+.lt{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 .85rem var(--font-mono);text-transform:lowercase}
+.exrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mini{height:38px;width:auto;border-radius:3px;vertical-align:middle}
+.opts.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts.imgs .opt label{flex-direction:column;align-items:stretch;gap:6px;padding:6px}
+.opts.imgs .pic{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:4px}
+.opts.imgs .cap{display:flex;justify-content:center;min-width:0}
+@media(max-width:480px){.gallery{padding-inline:14px;gap:6px}.opts.imgs{gap:6px}.opts.imgs .pic{height:72px}.opts.imgs .cap span:last-child{font-size:.72rem}.bub{width:24px;height:24px}}
+
+.passage{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--ok) 7%,var(--paper));font-size:.95rem}
+.passage p{margin:0 0 .6em}.passage p:last-child{margin:0}
+.passage .sal{font-weight:600}
+.floors{width:100%;border-collapse:collapse;margin:0;font-size:.9rem}
+.floors th,.floors td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.floors th{width:7.5em;font:600 .85rem var(--font-mono);white-space:nowrap}
+.floors tr:last-child th,.floors tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--ok) 7%,var(--paper))}
+.ads{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--rule)}
+.ads li{padding:10px 20px;border-bottom:1px solid var(--rule);font-size:.9rem;display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 6px}
+.ads li:last-child{border-bottom:0}
+.ads b.l{font:600 .9rem var(--font-mono)}
+.ads .at{font-weight:600}
+.ads .ad{display:block;color:var(--muted);overflow-wrap:anywhere}
+.ads li.exm{opacity:.75;background:var(--bg)}
+@media(max-width:480px){.passage,.ads li{padding-inline:14px}.floors th,.floors td{padding:6px 8px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <div class="brand"><h1>Goethe A2 · Lesen · Modelltest 02</h1><p>Modelltest · 20 Aufgaben · Antwortbogen</p></div>
+  <div class="ctrl">
+    <span class="count" id="count">0 / 20</span>
+    <button class="btn primary" id="check" type="button">Check answers</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+</div><div class="progress"><i id="bar"></i></div></div>
+<div class="workspace">
+ <aside class="video-column" aria-label="Model test video player">
+  <h2>Watch the exam video</h2>
+  <p class="hint">Play the A2 Lesen model test here, then mark your answers in the answer sheet beside it.</p>
+  <div class="video-frame" id="videoFrame">
+   <iframe src="https://www.youtube-nocookie.com/embed/c7Jytm_Jils?rel=0" title="Goethe A2 Lesen Modelltest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/c7Jytm_Jils" target="_blank" rel="noopener noreferrer" style="color:var(--bad);font-weight:700">watch this video on YouTube</a>.</p>
+ </aside>
+ <main class="exam-column">
+
+<div class="wrap" id="root">
+  <div class="result" id="result" hidden></div>
+  <p class="intro">Read the texts and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the text that decides each question.</p>
+  <div id="sheet"></div>
+  <footer>Goethe A2 Lesen Modelltest 02. Texts typed from the model-test slides. Unofficial practice material.</footer>
+</div>
+ </main>
+</div>
+<script>
+const SECTIONS=[{"id": 1, "title": "Lesen Teil 1", "sub": "Ein Zeitungstext · Wählen Sie die richtige Lösung a, b oder c", "kind": "abc", "passage": ["Maja und Mina sind 15 Jahre alt, Schülerinnen der zehnten Klasse am Alexander von Humboldt Gymnasium in Konstanz. Sie sind sogar sehr fleißig und haben gute Noten. Seit der ersten Klasse sind sie beste Freundinnen und haben sich noch nie gestritten. Aber das Beste ist, dass beide schon drei Jahre einen Job haben, der ihnen großen Spaß macht. Sie organisieren Feste und Partys, sowohl für die Schule als auch für Mitschüler oder Freunde.", "Ihre kleine Firma heißt „Party Freaks“. „Der Name ist von mir“, sagt Mina, die für die Partys die Musik wählt. „Auf jeden Fall Tanzmusik“, sagt sie und lacht. Außerdem sucht sie lustige Ideen für die Einladungen und dekoriert den Raum. „Ich möchte von Beruf Dekorateurin werden und das ist eine gute Erfahrung für mich.“", "Maja schlägt billige und leichte Ideen für das Essen und die Getränke vor. Wenn sie Zeit hat, bereitet sie selbst das Essen zu und sie bäckt auch für die Geburtstagspartys herrliche Torten. „Mein Traumberuf ist Köchin.“", "Die Eltern haben nichts gegen den Job der Mädchen, denn Mina und Maja arbeiten nur am Wochenende. „Wir fühlen uns super, wir arbeiten zusammen, wir sind in unserer Stadt bekannt und verdienen ein gutes Taschengeld“, sagen beide. Gute Arbeit, Mädchen!! Macht weiter so!!"], "qs": [{"n": 1, "q": "Mina und Maja arbeiten …", "o": {"a": "in der Schule.", "b": "seit drei Jahren.", "c": "bei einer Firma."}, "k": "b", "why": "„… dass beide schon drei Jahre einen Job haben.“ Sie haben ihre eigene kleine Firma, sie arbeiten nicht bei einer Firma."}, {"n": 2, "q": "Mina …", "o": {"a": "schreibt die Einladungen.", "b": "schickt die Einladungen.", "c": "wählt die Musik für die Party."}, "k": "c", "why": "„Mina, die für die Partys die Musik wählt.“ Für die Einladungen sucht sie nur lustige Ideen."}, {"n": 3, "q": "Maja …", "o": {"a": "kocht immer allein für die Partys.", "b": "stellt schöne Torten her.", "c": "macht die Getränke selbst."}, "k": "b", "why": "„… sie bäckt auch für die Geburtstagspartys herrliche Torten.“ Das Essen bereitet sie nur zu, „wenn sie Zeit hat“. Bei den Getränken schlägt sie nur Ideen vor."}, {"n": 4, "q": "Die Eltern von Maja und Mina sind mit dem Job einverstanden, denn …", "o": {"a": "die Arbeit ist schwierig.", "b": "die Mädchen arbeiten nur zwei Tage pro Woche.", "c": "die Mädchen sparen das Geld."}, "k": "b", "why": "„… denn Mina und Maja arbeiten nur am Wochenende.“ (Samstag und Sonntag = zwei Tage)"}, {"n": 5, "q": "Die Mädchen sind sehr froh, denn …", "o": {"a": "viele in ihrer Stadt kennen sie.", "b": "sie verdienen sehr viel Geld.", "c": "sie müssen sonntags nicht arbeiten."}, "k": "a", "why": "„… wir sind in unserer Stadt bekannt und verdienen ein gutes Taschengeld.“ Gutes Taschengeld heißt nicht „sehr viel Geld“."}]}, {"id": 2, "title": "Lesen Teil 2", "sub": "Kaufhaus-Information · Aufgaben 6 bis 10 · a, b oder c", "kind": "abc", "floors": [["Erdgeschoss", "Lebensmittel • Zeitschriften/Bücher • CDs/DVDs/Computer • Geldautomat"], ["1. Stock", "Uhren/Schmuck • Schreibwaren • Herrenbekleidung • Herrenschuhe"], ["2. Stock", "Alles für das Baby • Radio & TV • Damenbekleidung • Damenschuhe"], ["3. Stock", "Restaurant/Café • Toiletten • Kinderwelt • Haushaltswaren/Küchengeräte • Kundendienst/Service"]], "qs": [{"n": 6, "q": "Sie brauchen Kugelschreiber und Hefte.", "o": {"a": "Erdgeschoss.", "b": "1. Stock.", "c": "Anderer Stock."}, "k": "b", "why": "Schreibwaren: 1. Stock."}, {"n": 7, "q": "Sie möchten sich gerne Fernseher angucken.", "o": {"a": "Erdgeschoss.", "b": "3. Stock.", "c": "Anderer Stock."}, "k": "c", "why": "Radio & TV: 2. Stock. Das ist weder das Erdgeschoss noch der 3. Stock, also „Anderer Stock“."}, {"n": 8, "q": "Sie möchten Kaffee kaufen.", "o": {"a": "Erdgeschoss.", "b": "3. Stock.", "c": "Anderer Stock."}, "k": "a", "why": "Lebensmittel: Erdgeschoss. (Im 3. Stock gibt es nur ein Restaurant/Café.)"}, {"n": 9, "q": "Sie suchen einen Herrenpullover.", "o": {"a": "1. Stock.", "b": "2. Stock.", "c": "Anderer Stock."}, "k": "a", "why": "Herrenbekleidung: 1. Stock."}, {"n": 10, "q": "Sie brauchen Bargeld.", "o": {"a": "Erdgeschoss.", "b": "3. Stock.", "c": "Anderer Stock."}, "k": "a", "why": "Geldautomat: Erdgeschoss."}]}, {"id": 3, "title": "Lesen Teil 3", "sub": "Ein Brief · Aufgaben 11 bis 15 · a, b oder c", "kind": "abc", "passage": ["Liebe Mia,", "ich hoffe, es geht dir gut. Bei mir ist es zurzeit ein bisschen stressig, denn wir haben viele Klassenarbeiten. Und hier zu Hause ist es auch nicht viel besser. Ich komme gerade in mein Zimmer. Drama unten im Wohnzimmer!! Papa und Andreas hatten dieses Mal einen richtigen Streit! Und warum? Mein blöder großer Bruder Andreas ist heute wieder zu spät nach Hause gekommen. Papa war ihm echt böse. Er hat lange mit ihm geschimpft und ihn wirklich hart bestraft. Und Andreas? Er war so frech und arrogant!! Mama ist auch ganz traurig. Sie hat sich mehrmals bemüht, den Streit zu beenden, aber ohne Erfolg ...", "Und als Andreas dann noch gesagt hat, dass das Abendessen ihm nicht schmeckt ... Oh, da haben sie sich gleich weitergestritten. Es war laut und soooo peinlich. Und ich habe mich echt aufgeregt. Jetzt ist wieder Ruhe ... Mama und Papa sprechen darüber leise in der Küche. Sie sind beide ganz traurig. Und die kleine Maria hat gerade aufgehört zu weinen. Ich habe sie den ganzen Abend getröstet. Andreas ist zur Strafe in seinem Zimmer. In den nächsten zwei Wochen darf er nicht mit seinen Freunden ausgehen. Und es gibt einen ganzen Monat lang kein Taschengeld! Aber das finde ich in Ordnung!! Die ganze Familie ist aufgeregt, er soll sofort sagen, dass es ihm leidtut. Ich bin echt sauer auf ihn und kann ihn einfach nicht verstehen!", "Bis bald<br>deine Leni"], "qs": [{"n": 11, "q": "Wer hat sich gestritten?", "o": {"a": "Leni und ihr Bruder.", "b": "Der Vater und Andreas.", "c": "Papa und Mama."}, "k": "b", "why": "„Papa und Andreas hatten dieses Mal einen richtigen Streit!“"}, {"n": 12, "q": "Warum haben sie sich gestritten?", "o": {"a": "Das Essen hat nicht so gut geschmeckt.", "b": "Papa war sehr sauer.", "c": "Andreas ist zu spät nach Hause gekommen."}, "k": "c", "why": "„Mein blöder großer Bruder Andreas ist heute wieder zu spät nach Hause gekommen.“ Das Essen und Papas Ärger kamen danach."}, {"n": 13, "q": "Wem hat das Essen nicht geschmeckt?", "o": {"a": "Dem Bruder und der kleinen Schwester.", "b": "Papa und Mama.", "c": "Andreas."}, "k": "c", "why": "„… als Andreas dann noch gesagt hat, dass das Abendessen ihm nicht schmeckt …“"}, {"n": 14, "q": "Wie lange darf Andreas nicht ausgehen?", "o": {"a": "Vierzehn Tage.", "b": "Zwei Monate.", "c": "Eine Woche."}, "k": "a", "why": "„In den nächsten zwei Wochen darf er nicht mit seinen Freunden ausgehen.“ (zwei Wochen = vierzehn Tage; einen Monat gibt es nur kein Taschengeld)"}, {"n": 15, "q": "Was soll der Bruder machen?", "o": {"a": "Er soll sich beim Vater entschuldigen.", "b": "Er soll zu Abend essen.", "c": "Er soll sein Taschengeld zurückgeben."}, "k": "a", "why": "„… er soll sofort sagen, dass es ihm leidtut.“ Er hat sich mit dem Vater gestritten, also entschuldigt er sich bei ihm."}]}, {"id": 4, "title": "Lesen Teil 4", "sub": "Sechs Jugendliche suchen einen Party-Service · Aufgaben 16 bis 20 · Anzeigen a bis f · Eine Aufgabe hat keine Lösung: markiere X", "kind": "match", "ads": [["a", "Party-Service", "Geburtstagspartys oder Familienfeste: Unser Party-Service hat den geeigneten Raum für Sie! Da wird jede Party ein Erfolg! Partyraum „Sonny“ für 30–50 Personen. Rufen Sie uns an: 030 845641."], ["b", "Kinderpartys – Geburtstagsfeste", "Feste mit Live-Musik und Tanz, Essen und Getränken – Wir bieten spezielle Gerichte für Kinder. Ein Anruf genügt. Tel. 458739275, Berlin."], ["c", "Disco-Fahrt", "Geburtstag originell mit einer Disco-Party auf dem See feiern. Ein besonderes Erlebnis! www.seeparty.de"], ["d", "Spaß auf Partys", "Ohne Musik geht es nicht!! Richtig!! Mit unseren DJs tanzen Sie und Ihre Gäste garantiert die ganze Nacht. Rufen Sie unter 035-498573 an und hinterlassen Sie Ihre Telefonnummer. Wir rufen sofort zurück. Wir sorgen für alles."], ["e", "Partymöbel", "Für Gartenpartys, Musikevents, Geburtstage, ... Wenn Sie nicht genug Möbel haben, kein Problem. Bei uns können Sie Partymöbel und Partyzelte für jedes Wetter mieten. Informationen: partyservice@de"], ["f", "Party-Garten", "Wünschst du dir eine unvergessliche Party? Mit einem Partyzelt für 80 Personen, einem supergroßen Grill und toller Musik machen wir für dich ein tolles Fest – auch bei Regen. Melde dich! Wir sorgen für alles. Tel. 030 - 4981874."]], "ex": {"text": "Thomas möchte seinen Geburtstag mit einer Disco-Party feiern.", "letter": "c"}, "letters": ["a", "b", "d", "e", "f", "X"], "qs": [{"n": 16, "day": "Niko möchte seinen Geburtstag im Garten feiern. Er hat aber nicht genug Tische und Stühle.", "k": "e", "why": "Anzeige e: „Wenn Sie nicht genug Möbel haben, kein Problem. Bei uns können Sie Partymöbel und Partyzelte … mieten.“"}, {"n": 17, "day": "Sarah möchte für ihre Party Tanzmusik und sucht einen DJ.", "k": "d", "why": "Anzeige d: „Mit unseren DJs tanzen Sie und Ihre Gäste garantiert die ganze Nacht.“"}, {"n": 18, "day": "Pia möchte eine große Grillparty machen.", "k": "f", "why": "Anzeige f: „Mit einem Partyzelt für 80 Personen, einem supergroßen Grill und toller Musik machen wir für dich ein tolles Fest.“"}, {"n": 19, "day": "Mario möchte einen Grill für eine Balkon-Party leihen.", "k": "X", "why": "Keine Anzeige passt: Anzeige e vermietet Möbel und Zelte, aber keinen Grill. Anzeige f organisiert ein ganzes Fest mit Grill, verleiht ihn aber nicht."}, {"n": 20, "day": "Karina möchte eine Party mit circa 40 Gästen feiern. Leider hat sie nicht so viel Platz zu Hause.", "k": "a", "why": "Anzeige a: „… hat den geeigneten Raum für Sie! … Partyraum „Sonny“ für 30–50 Personen.“"}]}];
+const ALL=SECTIONS.flatMap(s=>s.qs.map(q=>({...q,sec:s})));
+const TOTAL=ALL.length,PASS=Math.ceil(TOTAL*.6);
+const KEY='a2-lesen-antwortbogen-v1';
+let st={a:{},checked:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.a)st=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+function render(){
+  $('#sheet').innerHTML=SECTIONS.map(s=>{
+    let h=`<section class="teil" aria-labelledby="h${s.id}"><div class="teil-h"><div><h2 id="h${s.id}">${s.title}</h2><p>${esc(s.sub)}</p></div></div>`;
+    if(s.passage)h+=`<div class="passage">${s.passage.map((p,i)=>`<p${i===0&&p.endsWith(',')?' class="sal"':''}>${p.includes('<br>')?p.split('<br>').map(esc).join('<br>'):esc(p)}</p>`).join('')}</div>`;
+    if(s.floors)h+=`<div class="tbl"><table class="floors"><tbody>${s.floors.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
+    if(s.kind==='match'){
+      h+=`<ul class="ads">${s.ads.map(([l,t,d])=>`<li class="${l===s.ex.letter?'exm':''}"><b class="l">${l})</b><span><span class="at">${esc(t)}${l===s.ex.letter?' (Beispiel)':''}</span><span class="ad">${esc(d)}</span></span></li>`).join('')}</ul>`;
+      h+=`<div class="ex"><span class="n">Bsp.</span><span><b>${esc(s.ex.text)}</b> → ${s.ex.letter}</span></div>`;
+      h+=s.qs.map(q=>`<div class="day q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="dn">${esc(q.day)}<span class="tag"></span></p>
+        <div class="chips" role="radiogroup" aria-label="Aufgabe ${q.n}">${s.letters.map(l=>`<div class="chip" data-v="${l}"><input type="radio" name="q${q.n}" id="q${q.n}-${l}" value="${l}"><label for="q${q.n}-${l}">${l}</label></div>`).join('')}</div>
+        <p class="why"><em>Text</em>${esc(q.why)}</p></div></div>`).join('');
+    }else{
+      h+=s.qs.map(q=>`<div class="q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="prompt">${esc(q.q)}<span class="tag"></span></p>
+        <div class="opts" role="radiogroup" aria-label="Aufgabe ${q.n}">${Object.entries(q.o).map(([k,t])=>`<div class="opt" data-v="${k}"><input type="radio" name="q${q.n}" id="q${q.n}-${k}" value="${k}"><label for="q${q.n}-${k}"><span class="bub">${k}</span><span>${esc(t)}</span></label></div>`).join('')}</div>
+        <p class="why"><em>Text</em>${esc(q.why)}</p></div></div>`).join('');
+    }
+    return h+'</section>';
+  }).join('');
+}
+function sync(){
+  $('#root').classList.toggle('res',st.checked);
+  const m=SECTIONS.find(s=>s.kind==='match');
+  const used=new Set(m.qs.map(q=>st.a[q.n]).filter(Boolean));
+  let answered=0,correct=0;const per={};
+  ALL.forEach(q=>{
+    const el=$(`.q[data-n="${q.n}"]`),v=st.a[q.n];
+    if(v)answered++;
+    const ok=v===q.k;if(ok)correct++;
+    (per[q.sec.id]??=[0,0])[1]++;if(ok)per[q.sec.id][0]++;
+    el.querySelectorAll('input').forEach(i=>i.checked=(i.value===v));
+    el.querySelectorAll('[data-v]').forEach(c=>{
+      const k=c.dataset.v;
+      c.classList.toggle('key',st.checked&&k===q.k);
+      c.classList.toggle('wrong',st.checked&&k===v&&v!==q.k);
+      if(q.sec.kind==='match')c.classList.toggle('used',used.has(k)&&k!==v);
+    });
+    el.classList.remove('ok','bad','skip');
+    const tag=$('.tag',el);
+    if(st.checked){el.classList.add(ok?'ok':v?'bad':'skip');tag.textContent=ok?'richtig':v?'falsch':'offen'}else tag.textContent='';
+  });
+  $('#count').textContent=`${answered} / ${TOTAL}`;
+  $('#bar').style.width=(answered/TOTAL*100)+'%';
+  $('#check').textContent=st.checked?'Keep practising':'Check answers';
+  const r=$('#result');r.hidden=!st.checked;
+  if(st.checked){
+    const pct=Math.round(correct/TOTAL*100),pass=correct>=PASS;
+    r.innerHTML=`<div class="score"><b>${correct}/${TOTAL}</b><span>${pct} %</span><span class="verdict ${pass?'pass':'fail'}">${pass?'Above the 60 % pass line':'Below the 60 % pass line'}</span></div>
+    <ul class="parts">${SECTIONS.map(s=>`<li>${s.title.replace('Lesen ','')} <b>${per[s.id][0]}/${per[s.id][1]}</b></li>`).join('')}</ul>${answered<TOTAL?`<p style="margin:10px 0 0;color:var(--muted);font-size:.88rem">${TOTAL-answered} unanswered count as wrong.</p>`:''}`;
+  }
+}
+$('#sheet').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='radio')return;
+  const n=+t.name.slice(1),sec=ALL.find(q=>q.n===n).sec;
+  if(sec.kind==='match')for(const q of sec.qs)if(q.n!==n&&st.a[q.n]===t.value)delete st.a[q.n];
+  st.a[n]=t.value;save();sync();
+});
+$('#check').addEventListener('click',()=>{st.checked=!st.checked;save();sync();if(st.checked)window.scrollTo({top:0,behavior:'smooth'})});
+let armed=null;
+$('#reset').addEventListener('click',function(){
+  if(!armed){this.textContent='Really reset?';this.classList.add('danger');armed=setTimeout(()=>{armed=null;this.textContent='Reset';this.classList.remove('danger')},3500);return}
+  clearTimeout(armed);armed=null;this.textContent='Reset';this.classList.remove('danger');
+  st={a:{},checked:false};save();sync();window.scrollTo({top:0,behavior:'smooth'});
+});
+render();sync();
+</script>
+</body>
+</html>
