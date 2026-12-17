@@ -24,10 +24,9 @@
       <aside class="answer-demo" aria-label="Interactive answer sheet sample">
         <div class="demo-video">
           <img class="demo-thumbnail" src="assets/interactive-answer-demo.jpg" alt="A1 Hören sample: a man chooses between a croissant, fruit salad, and muesli">
-          <button class="demo-play" id="demo-play" type="button" aria-label="Show sample audio explanation" aria-expanded="false" aria-controls="demo-explanation">
+          <button class="demo-play" type="button" aria-label="Video preview unavailable" disabled>
             <span class="demo-play-icon" aria-hidden="true"></span>
           </button>
-          <p class="demo-explanation" id="demo-explanation" hidden>The audio indicates that the man chooses the Obstsalat.</p>
         </div>
         <fieldset class="demo-question">
           <legend>1. Was isst der Mann im Restaurant?</legend>
@@ -43,7 +42,11 @@
             <input type="radio" name="demo-answer" value="c">
             <span class="demo-letter">c</span><span>Das Müsli</span>
           </label>
-          <p class="demo-evidence" id="demo-evidence" aria-live="polite"><b>Audio evidence:</b> The man chooses the Obstsalat.</p>
+          <p class="demo-evidence"><b>Audio evidence:</b> Entschuldigung, das Müsli ist leider aus.“ – „Obstsalat klingt gut. Dann nehme ich den bitte..</p>
+          <div class="demo-actions">
+            <button class="demo-check" type="button" disabled>Check answers</button>
+            <button class="demo-reset" type="button" disabled>Reset</button>
+          </div>
         </fieldset>
       </aside>
     </div>
@@ -156,31 +159,14 @@
 
   const demoAnswers = document.querySelectorAll('input[name="demo-answer"]');
   const demoOptions = document.querySelectorAll(".demo-option");
-  const demoEvidence = document.getElementById("demo-evidence");
   demoAnswers.forEach((input) => input.addEventListener("change", () => {
     demoOptions.forEach((option) => {
       const optionInput = option.querySelector("input");
       option.classList.toggle("is-correct", optionInput.value === "b");
+      option.classList.remove("is-wrong");
       option.classList.toggle("is-selected", optionInput.checked);
-      option.classList.toggle("is-wrong", optionInput.checked && optionInput.value !== "b");
     });
-    const correct = input.value === "b";
-    demoEvidence.replaceChildren(
-      el("b", {}, correct ? "Audio evidence:" : "Not quite:"),
-      correct
-        ? " The man chooses the Obstsalat."
-        : " The correct answer is b) Obstsalat.",
-    );
   }));
-
-  const demoPlay = document.getElementById("demo-play");
-  const demoExplanation = document.getElementById("demo-explanation");
-  demoPlay.addEventListener("click", () => {
-    const expanded = demoPlay.getAttribute("aria-expanded") === "true";
-    demoPlay.setAttribute("aria-expanded", String(!expanded));
-    demoPlay.setAttribute("aria-label", expanded ? "Show sample audio explanation" : "Hide sample audio explanation");
-    demoExplanation.hidden = expanded;
-  });
 </script>
 </body>
 </html>
