@@ -14,11 +14,38 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="flag" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <h1 id="hero-title"><span class="line1">Practise German exams the way the test really works.</span></h1>
-      <p class="hero-text">Watch a complete German model test, answer questions alongside the video using our interactive answer sheet, and get your score instantly! Every answer includes the exact supporting line from the audio transcript or reading text, helping you understand not just what the correct answer is, but why it is correct.</p>
-      <p class="hero-sub">Model Tests <i>•</i> Interactive Answer Sheets <i>•</i> Video Solutions <i>•</i> Instant Results</p>
-      <div class="hero-rule" aria-hidden="true"></div>
-      <ul class="hero-modules" id="hero-modules"></ul>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="line1">Practise German exams the way the test really works.</span></h1>
+        <p class="hero-text">Watch a complete German model test, answer questions alongside the video using our interactive answer sheet, and get your score instantly! Every answer includes the exact supporting line from the audio transcript or reading text, helping you understand not just what the correct answer is, but why it is correct.</p>
+        <p class="hero-sub">Model Tests <i>•</i> Interactive Answer Sheets <i>•</i> Video Solutions <i>•</i> Instant Results</p>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <ul class="hero-modules" id="hero-modules"></ul>
+      </div>
+      <aside class="answer-demo" aria-label="Interactive answer sheet sample">
+        <div class="demo-video">
+          <img class="demo-thumbnail" src="assets/interactive-answer-demo.jpg" alt="A1 Hören sample: a man chooses between a croissant, fruit salad, and muesli">
+          <button class="demo-play" id="demo-play" type="button" aria-label="Show sample audio explanation" aria-expanded="false" aria-controls="demo-explanation">
+            <span class="demo-play-icon" aria-hidden="true"></span>
+          </button>
+          <p class="demo-explanation" id="demo-explanation" hidden>The audio indicates that the man chooses the Obstsalat.</p>
+        </div>
+        <fieldset class="demo-question">
+          <legend>1. Was isst der Mann im Restaurant?</legend>
+          <label class="demo-option">
+            <input type="radio" name="demo-answer" value="a">
+            <span class="demo-letter">a</span><span>Ein Croissant</span>
+          </label>
+          <label class="demo-option is-correct is-selected">
+            <input type="radio" name="demo-answer" value="b" checked>
+            <span class="demo-letter">b</span><span>Obstsalat</span>
+          </label>
+          <label class="demo-option">
+            <input type="radio" name="demo-answer" value="c">
+            <span class="demo-letter">c</span><span>Das Müsli</span>
+          </label>
+          <p class="demo-evidence" id="demo-evidence" aria-live="polite"><b>Audio evidence:</b> The man chooses the Obstsalat.</p>
+        </fieldset>
+      </aside>
     </div>
   </section>
 
@@ -126,6 +153,34 @@
   drawExplore();
 
   [["f1", "laptop"], ["f2", "chart"], ["f3", "play"], ["f4", "lock"]].forEach(([id, ic]) => document.getElementById(id).replaceWith(icon(ic)));
+
+  const demoAnswers = document.querySelectorAll('input[name="demo-answer"]');
+  const demoOptions = document.querySelectorAll(".demo-option");
+  const demoEvidence = document.getElementById("demo-evidence");
+  demoAnswers.forEach((input) => input.addEventListener("change", () => {
+    demoOptions.forEach((option) => {
+      const optionInput = option.querySelector("input");
+      option.classList.toggle("is-correct", optionInput.value === "b");
+      option.classList.toggle("is-selected", optionInput.checked);
+      option.classList.toggle("is-wrong", optionInput.checked && optionInput.value !== "b");
+    });
+    const correct = input.value === "b";
+    demoEvidence.replaceChildren(
+      el("b", {}, correct ? "Audio evidence:" : "Not quite:"),
+      correct
+        ? " The man chooses the Obstsalat."
+        : " The correct answer is b) Obstsalat.",
+    );
+  }));
+
+  const demoPlay = document.getElementById("demo-play");
+  const demoExplanation = document.getElementById("demo-explanation");
+  demoPlay.addEventListener("click", () => {
+    const expanded = demoPlay.getAttribute("aria-expanded") === "true";
+    demoPlay.setAttribute("aria-expanded", String(!expanded));
+    demoPlay.setAttribute("aria-label", expanded ? "Show sample audio explanation" : "Hide sample audio explanation");
+    demoExplanation.hidden = expanded;
+  });
 </script>
 </body>
 </html>
