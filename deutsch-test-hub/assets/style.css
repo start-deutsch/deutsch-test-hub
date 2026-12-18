@@ -151,7 +151,7 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 
 .practice-step-number { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border-radius: 50%; background: #fff; color: #111827; font-size: 1.25rem; font-weight: 800; }
 .practice-guide-steps h3 { margin: 0 0 6px; color: #fff; font-size: 1rem; line-height: 1.25; }
 .practice-guide-steps p { margin: 0; color: #f1f5fb; font-size: .9rem; line-height: 1.5; }
-.level-intro { margin-bottom: 18px; }
+.level-intro { margin: 20px 0 18px; }
 .level-intro h2 { margin: 0 0 4px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; }
 .level-intro p { margin: 0; color: var(--subtle); font-size: 1.1rem; }
 .hero h1 { max-width: 760px; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.08; margin: 0 0 12px; padding-left: 0; text-shadow: 0 2px 12px rgba(0,0,0,.18); }
@@ -173,7 +173,6 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 
 .lv-btn { grid-area: btn; justify-self: start; background: var(--c); color: #fff; font-weight: 700; padding: 8px 20px; border-radius: 999px; font-size: 0.95rem; }
 
 .home-cols { display: grid; gap: 18px; grid-template-columns: 1fr; }
-@media (min-width: 960px) { .home-cols { grid-template-columns: 2fr 1fr; } }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
 .panel h2 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -184,11 +183,6 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 
 .grid-3 { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
 .grid-3 .card-body { padding: 10px 12px 12px; }
 .grid-3 h3 { font-size: 0.95rem; }
-.why { background: #eef3f9; }
-.why h2 { margin-bottom: 14px; }
-.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.checks li { display: flex; gap: 10px; align-items: flex-start; }
-.checks li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 70% no-repeat; }
 .latest-practice { margin-top: 18px; }
 .latest-practice-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .latest-practice-grid .explore-card { min-height: 240px; }
