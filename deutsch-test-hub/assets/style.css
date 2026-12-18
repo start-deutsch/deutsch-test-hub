@@ -139,7 +139,7 @@ body { background: #edf0f5; }
 .brand img { width: 62px; height: 52px; }
 .brand-text { font-size: 1.22rem; }
 .head-search { margin-left: 4px; }
-main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 0 34px;
+main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 0 25px;
   background: linear-gradient(120deg, #0e214a 0%, #16366d 55%, #3b5f93 100%); }
 .hero .flag { display: none; }
 .hero-inner { position: relative; }
@@ -229,12 +229,12 @@ main.wrap, main > .wrap.pull-up { padding-bottom: 48px; }
 
 .hero-copy { min-width: 0; align-self: start; }
 .hero h1, .hero-text { max-width: 100%; }
-.answer-demo { width: 100%; max-width: 440px; height: 530px; justify-self: end; padding: 10px; border: 1px solid #dfe4ee; border-radius: 20px; background: #f5f7fb; color: #111827; box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+.answer-demo { width: 100%; max-width: 440px; height: 520px; justify-self: end; padding: 10px; border: 1px solid #dfe4ee; border-radius: 20px; background: #f5f7fb; color: #111827; box-shadow: 0 10px 28px rgba(0,0,0,.14); }
 .demo-video { position: relative; aspect-ratio: 2.1 / 1; overflow: hidden; border-radius: 14px; background: #fff; }
 .demo-thumbnail { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .demo-play { position: absolute; z-index: 1; inset: 0; display: grid; width: 100%; height: 100%; place-items: center; padding: 0; border: 0; background: transparent; cursor: default; }
-.demo-play-icon { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; background: #ffc629; }
-.demo-play-icon::after { position: absolute; top: 19px; left: 24px; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 15px solid #101827; content: ""; }
+.demo-play-icon { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; background： #ffc629; }
+.demo-play-icon::after { position: absolute; top: 19px; left： 24px; width： 0; height： 0; border-top： 10px solid transparent; border-bottom： 10px solid transparent; border-left： 15px solid #101827; content： ""; }
 .demo-question { min-inline-size: 0; margin: 8px 0 0; padding: 9px; border: 1px solid #dfe4ee; border-radius: 14px; background: #fff; }
 .demo-question-title { margin: 0 0 4px; font-size: 1rem; font-weight: 750; line-height: 1.35; }
 .demo-option { position: relative; display: flex; min-height: 39px; align-items: center; gap: 11px; margin-top: 6px; padding: 4px 10px; border: 1.5px solid #dfe4ee; border-radius: 11px; background: #fff; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
