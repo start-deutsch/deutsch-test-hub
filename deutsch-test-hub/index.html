@@ -112,9 +112,9 @@
     mods.append(el("li", {}, el("a", { href: "exams.html?module=" + k }, icon("check"), v))),
   );
 
-  // Level cards: A1, A2, B1 always; B2 appears as soon as you publish a B2 test.
+  // Show all available levels, including B2 even before its first exam is published.
   const all = window.EXAMS || [];
-  const shown = LEVELS.filter((l) => l !== "B2" || all.some((t) => t.level === "B2"));
+  const shown = LEVELS;
   const levelsEl = document.getElementById("levels");
   shown.forEach((l) => {
     const n = all.filter((t) => t.level === l).length;

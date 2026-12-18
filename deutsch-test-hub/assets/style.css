@@ -134,7 +134,7 @@ h3 { margin: 0; font-size: 1.05rem; }
 
 /* ===== Homepage ===== */
 body { background: #edf0f5; }
-.site-header .bar { max-width: 1280px; }
+.site-header .bar { max-width: 1600px; }
 .bar { min-height: 68px; }
 .brand img { width: 62px; height: 52px; }
 .brand-text { font-size: 1.22rem; }
@@ -143,7 +143,7 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 36px 
   background: linear-gradient(120deg, #0e214a 0%, #16366d 55%, #3b5f93 100%); }
 .hero .flag { display: none; }
 .hero-inner { position: relative; }
-.hero-inner { max-width: 1280px; }
+.hero-inner { max-width: 1600px; }
 .hero h1 { max-width: 760px; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.08; margin: 0 0 12px; padding-left: 0; text-shadow: 0 2px 12px rgba(0,0,0,.18); }
 .hero h1 .hero-brand { display: block; margin-bottom: 6px; color: #ff6700; }
 .hero h1 .line1 { display: block; }
@@ -155,7 +155,7 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 36px 
 .hero-modules a { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
 .hero-modules .icon { color: #ffc928; }
 .hero-modules a:hover { text-decoration: underline; }
-.pull-up { max-width: 1280px; margin-top: -56px; position: relative; }
+.pull-up { max-width: 1600px; margin-top: -56px; position: relative; }
 
 .level-cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 18px; }
 @media (min-width: 700px) { .level-cards { grid-template-columns: repeat(var(--cols, 3), 1fr); } }
@@ -291,4 +291,24 @@ main.ready-sheet {
   border-radius: 0;
   border: 0;
   border-top: 1px solid #d4d4d8;
+}
+
+@media (max-width: 699px) {
+  .level-cards,
+  .grid-3,
+  .latest-practice-grid,
+  .explore-grid,
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .level-cards { gap: 10px; }
+  .level-card { padding: 12px; }
+  .lv-text { padding-right: 32px; }
+  .lv-code { font-size: 2.4rem; }
+  .lv-btn { max-width: 100%; padding: 7px 9px; font-size: 0.78rem; }
+  .grid-3,
+  .latest-practice-grid,
+  .explore-grid { gap: 10px; }
+  .explore-card { padding: 12px; }
+  .explore-card h3 { font-size: 1rem; margin: 8px 0; }
+  .explore-card .muted { font-size: 0.85rem; margin-bottom: 10px; }
+  .explore-card .btn { min-height: 40px; padding: 6px 8px; font-size: 0.8rem; }
 }
