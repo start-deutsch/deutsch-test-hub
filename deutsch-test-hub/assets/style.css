@@ -151,13 +151,7 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 36px 
 .hero h1 .hero-brand { display: block; margin-bottom: 6px; color: #ff6700; }
 .hero h1 .line1 { display: block; }
 .hero h1 .brand-gold { color: #ffc928; white-space: nowrap; }
-.hero-sub { margin: 0; padding-left: 0; font-size: clamp(0.95rem, 1.7vw, 1.12rem); font-weight: 600; }
-.hero-sub i { color: var(--gold); font-style: normal; margin: 0 6px; }
 .hero-rule { height: 4px; width: 240px; margin: 14px 0 20px 0; background: linear-gradient(90deg, var(--red) 0 50%, var(--gold) 50%); border-radius: 2px; }
-.hero-modules { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; }
-.hero-modules a { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
-.hero-modules .icon { color: #ffc928; }
-.hero-modules a:hover { text-decoration: underline; }
 .pull-up { max-width: 1376px; margin-top: -56px; position: relative; }
 
 .level-cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 18px; }

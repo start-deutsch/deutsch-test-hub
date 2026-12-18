@@ -17,9 +17,7 @@
       <div class="hero-copy">
         <h1 id="hero-title"><span class="hero-brand">Deutsch Test Hub</span><span class="line1">Practise German exams the way the test really works.</span></h1>
         <p class="hero-text">Watch a complete German model test, answer questions alongside the video using our interactive answer sheet, and get your score instantly! Every answer includes the exact supporting line from the audio transcript or reading text, helping you understand not just what the correct answer is, but why it is correct.</p>
-        <p class="hero-sub">Model Tests <i>•</i> Interactive Model Exams <i>•</i> Instant Results</p>
         <div class="hero-rule" aria-hidden="true"></div>
-        <ul class="hero-modules" id="hero-modules"></ul>
         <div class="hero-level-copy">
           <h2 class="hero-level-title">Choose your level</h2>
           <p>Each level page explains the exam format first, then lists its model tests.</p>
@@ -109,12 +107,6 @@
 <script src="exams/index.js"></script>
 <script>
   renderChrome("home");
-
-  // Module shortcuts in the hero
-  const mods = document.getElementById("hero-modules");
-  Object.entries(MODULES).forEach(([k, v]) =>
-    mods.append(el("li", {}, el("a", { href: "exams.html?module=" + k }, icon("check"), v))),
-  );
 
   // Show all available levels, including B2 even before its first exam is published.
   const all = window.EXAMS || [];
