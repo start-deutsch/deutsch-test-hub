@@ -303,12 +303,13 @@ main.ready-sheet {
 }
 
 @media (max-width: 699px) {
-  .level-cards,
   .grid-3,
-  .latest-practice-grid,
   .explore-grid,
   .features,
   .exam-skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .level-cards,
+  .latest-practice-grid,
+  .home-cols #latest { grid-template-columns: 1fr; }
   .level-cards { gap: 10px; }
   .level-card { padding: 12px; }
   .lv-code { font-size: 2.4rem; }
