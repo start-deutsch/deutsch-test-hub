@@ -324,5 +324,5 @@ main.ready-sheet {
 
 @media (max-width: 519px) {
   .exam-skills-grid { grid-template-columns: 1fr; gap: 12px; }
-  .exam-skill-card { min-height: 210px; padding: 28px 24px; }
+  .exam-skill-card { min-height: 100px; padding: 16px 24px; }
 }
