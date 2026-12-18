@@ -115,14 +115,32 @@
   // Show all available levels, including B2 even before its first exam is published.
   const all = window.EXAMS || [];
   const shown = LEVELS;
+  const levelHeadings = {
+    A1: "Start Deutsch",
+    A2: "Build confidence",
+    B1: "Communicate clearly",
+    B2: "Express your ideas",
+  };
+  const levelCategories = {
+    A1: "BEGINNER",
+    A2: "ELEMENTARY",
+    B1: "INTERMEDIATE",
+    B2: "UPPER INTERMEDIATE",
+  };
+  const levelDescriptions = {
+    A1: "Build your foundation with everyday German.",
+    A2: "Practise common situations and conversations.",
+    B1: "Improve your independence in German.",
+    B2: "Practise complex topics and confident communication.",
+  };
   const levelsEl = document.getElementById("levels");
   shown.forEach((l) => {
     const n = all.filter((t) => t.level === l).length;
     levelsEl.append(
       el("a", { class: "level-card lv-" + l.toLowerCase(), href: "level.html?level=" + l },
+        el("span", { class: "lv-category" }, levelCategories[l]),
         el("span", { class: "lv-code" }, l),
-        el("span", { class: "lv-text" }, el("b", {}, "Goethe " + l), "Model Tests & Practice", el("small", {}, n + (n === 1 ? " practice exam" : " practice exams"))),
-        icon("clipboard"),
+        el("span", { class: "lv-text" }, el("b", {}, levelHeadings[l]), levelDescriptions[l] || "Model Tests & Practice", el("small", {}, n + (n === 1 ? " practice exam" : " practice exams"))),
         el("span", { class: "lv-btn" }, "Start " + l + " Practice ›"),
       ),
     );
