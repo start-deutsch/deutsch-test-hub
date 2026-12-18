@@ -91,12 +91,26 @@
       </section>
     </div>
 
-    <section class="explore" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore Model Tests</h2>
-      <p class="muted">Choose your level and start practicing.</p>
-      <div class="pills" id="pills" role="group" aria-label="Filter by level"></div>
-      <div class="explore-grid" id="explore"></div>
-      <p class="more-row" id="explore-more" hidden><a class="btn dark" href="exams.html">See all practice exams</a></p>
+    <section class="exam-skills" aria-labelledby="exam-skills-title">
+      <h2 id="exam-skills-title">Train every part of the exam</h2>
+      <div class="exam-skills-grid">
+        <article class="exam-skill-card">
+          <h3>Hören</h3>
+          <p>Listening with real exam pacing, plus the audio line that proves each answer.</p>
+        </article>
+        <article class="exam-skill-card">
+          <h3>Lesen</h3>
+          <p>Reading texts, ads and notices typed out beside the questions.</p>
+        </article>
+        <article class="exam-skill-card">
+          <h3>Schreiben</h3>
+          <p>Model answers with a checklist for tasks, length and register.</p>
+        </article>
+        <article class="exam-skill-card">
+          <h3>Sprechen</h3>
+          <p>Speaking prompts, useful phrases and a self-rating guide.</p>
+        </article>
+      </div>
     </section>
 
     <section class="features" aria-label="Features">
@@ -160,19 +174,6 @@
   const latestPracticeEl = document.getElementById("latest-practice");
   if (latestPractice.length) latestPractice.forEach((exam) => latestPracticeEl.append(examCard(exam)));
   else latestPracticeEl.append(el("div", { class: "empty" }, "New practice exams are coming soon."));
-
-  // Explore Model Tests: level pills + up to 6 cards
-  const pills = document.getElementById("pills"), grid = document.getElementById("explore"), moreRow = document.getElementById("explore-more");
-  let currentLevel = "";
-  function drawExplore() {
-    const rows = all.slice().sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || Object.keys(MODULES).indexOf(a.module) - Object.keys(MODULES).indexOf(b.module) || a.title.localeCompare(b.title)).filter((t) => !currentLevel || t.level === currentLevel);
-    grid.replaceChildren(...(rows.length ? rows.slice(0, 6).map(examCard) : [el("div", { class: "empty" }, "No practice exams for this level yet.")]));
-    moreRow.hidden = rows.length <= 6;
-    [...pills.children].forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.level || "") === currentLevel)));
-  }
-  [["", "All Levels"], ...shown.map((l) => [l, l])].forEach(([val, label]) =>
-    pills.append(el("button", { type: "button", class: "pill", "data-level": val, onclick: () => { currentLevel = val; drawExplore(); } }, label)));
-  drawExplore();
 
   [["f1", "laptop"], ["f2", "chart"], ["f3", "play"], ["f4", "lock"]].forEach(([id, ic]) => document.getElementById(id).replaceWith(icon(ic)));
 
