@@ -9,7 +9,7 @@
 <!-- No AdSense code on purpose: ads must stay away from the video player and the quiz buttons. -->
 </head>
 <body>
-<main class="wrap" id="page" style="max-width:760px"></main>
+<main class="wrap" id="page"></main>
 <script src="assets/site.js"></script>
 <script src="assets/sheet.js"></script>
 <script src="exams/index.js"></script>
@@ -27,7 +27,7 @@
     const video = e.test && (window.TESTS || []).find((t) => t.id === e.test);
     if (e.page) {
       // Ready-made answer sheet page, shown inside the site.
-      page.style.maxWidth = "1440px";
+      page.style.maxWidth = "1376px";
       page.style.paddingTop = "18px";
       page.classList.add("ready-sheet");
       page.append(el("iframe", { class: "sheet-frame", src: encodeURI(nfc(e.page)), title: e.title }));

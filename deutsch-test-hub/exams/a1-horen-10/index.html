@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font
   padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
 .wrap{max-width:780px;margin:0 auto}
-.workspace{max-width:1440px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+.workspace{max-width:1376px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
 .video-column{position:sticky;top:104px;min-width:0;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px}
 .video-column h2{margin:0 0 4px;font:600 1.25rem/1.2 var(--font-body)}
 .video-column .hint{margin:0 0 13px;color:var(--muted);font-size:.88rem}
@@ -42,7 +42,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .exam-column .result{margin-top:0;margin-bottom:14px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
-.bar-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.bar-in{max-width:1376px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .brand{min-width:0}
 .brand h1{margin:0;font:600 1.05rem/1.2 var(--font-body);letter-spacing:.01em}
 .brand p{margin:2px 0 0;font:500 .72rem/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
@@ -54,7 +54,7 @@ button.btn:hover{background:var(--mark);color:#16203A;border-color:var(--ink)}
 button.btn.danger{border-color:var(--bad);color:var(--bad)}
 button.btn.danger:hover{background:var(--bad);color:#fff}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-.progress{height:4px;background:var(--rule);margin-top:10px;max-width:1440px;margin-inline:auto}
+.progress{height:4px;background:var(--rule);margin-top:10px;max-width:1376px;margin-inline:auto}
 .progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
 
 .result{margin:20px 0 0;padding:18px 20px;border:2px solid var(--ink);background:var(--paper)}
