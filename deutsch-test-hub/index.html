@@ -155,7 +155,7 @@
       el("a", { class: "level-card lv-" + l.toLowerCase(), href: "level.html?level=" + l },
         el("span", { class: "lv-category" }, levelCategories[l]),
         el("span", { class: "lv-code" }, l),
-        el("span", { class: "lv-text" }, el("b", {}, levelHeadings[l]), levelDescriptions[l] || "Model Tests & Practice", el("small", {}, n + (n === 1 ? " practice exam" : " practice exams"))),
+        el("span", { class: "lv-text" }, el("b", {}, levelHeadings[l]), levelDescriptions[l] || "Model Tests & Practice", el("small", {}, n + (n === 1 ? " model test" : " model tests"))),
         el("span", { class: "lv-btn" }, "Start " + l + " Practice ›"),
       ),
     );
@@ -169,11 +169,11 @@
   if (latest.length) latest.forEach((t) => latestEl.append(testCard(t)));
   else latestEl.append(el("div", { class: "empty" }, "New tests are coming soon."));
 
-  // Latest Practice Exam: newest practice exams first
+  // Latest Model Tests: newest model tests first
   const latestPractice = all.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 4);
   const latestPracticeEl = document.getElementById("latest-practice");
   if (latestPractice.length) latestPractice.forEach((exam) => latestPracticeEl.append(examCard(exam)));
-  else latestPracticeEl.append(el("div", { class: "empty" }, "New practice exams are coming soon."));
+  else latestPracticeEl.append(el("div", { class: "empty" }, "New model tests are coming soon."));
 
   [["f1", "laptop"], ["f2", "chart"], ["f3", "play"], ["f4", "lock"]].forEach(([id, ic]) => document.getElementById(id).replaceWith(icon(ic)));
 

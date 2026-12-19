@@ -183,6 +183,10 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 20px 
 .grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .grid-3 .card-body { padding: 10px 12px 12px; }
 .grid-3 h3 { font-size: 0.95rem; }
+.explore-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.module-section { margin-top: 28px; }
+.module-section:first-child { margin-top: 0; }
+.module-section h2 { margin: 0 0 12px; font-size: 1.35rem; }
 .latest-practice { margin-top: 0; padding: 12px; }
 .home-cols { margin-top: 18px; }
 .home-cols > .panel { padding: 12px; }

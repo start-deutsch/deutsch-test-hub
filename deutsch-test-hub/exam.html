@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
-<title>Practice Exam – Deutsch Test Hub</title>
+<title>Model Tests – Deutsch Test Hub</title>
 <!-- No AdSense code on purpose: ads must stay away from the video player and the quiz buttons. -->
 </head>
 <body>
@@ -21,7 +21,7 @@
   const id = nfc(new URLSearchParams(location.search).get("id"));
   const e = (window.EXAMS || []).find((x) => nfc(x.id) === id);
   if (!e) {
-    page.append(el("h1", {}, "Practice exam not found"), el("p", {}, "This exam does not exist (or the link is old)."), el("a", { class: "btn primary", href: "exams.html" }, "See all practice exams"));
+    page.append(el("h1", {}, "Model test not found"), el("p", {}, "This test does not exist (or the link is old)."), el("a", { class: "btn primary", href: "exams.html" }, "See all model tests"));
   } else {
     document.title = e.title + " – Deutsch Test Hub";
     const video = e.test && (window.TESTS || []).find((t) => t.id === e.test);
@@ -47,7 +47,7 @@
       s.onload = () => renderSheet(sheet, window.TEST_DATA);
       s.onerror = () => sheet.append(el("div", { class: "notice error" }, "The answer sheet could not be loaded."));
       document.head.append(s);
-      page.append(el("p", { style: "margin-top:28px" }, el("a", { href: "exams.html?level=" + e.level }, "← More Goethe " + e.level + " practice exams")));
+      page.append(el("p", { style: "margin-top:28px" }, el("a", { href: "exams.html?level=" + e.level }, "← More Goethe " + e.level + " model tests")));
     }
   }
 </script>

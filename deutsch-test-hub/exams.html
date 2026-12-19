@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
-<title>Practice Exam – Deutsch Test Hub</title>
-<meta name="description" content="Interactive Goethe practice exams with instant results. Free, no registration.">
+<title>Model Tests – Deutsch Test Hub</title>
+<meta name="description" content="Interactive Goethe model tests with instant results. Free, no registration.">
 <!-- AdSense: paste your AdSense code snippet here after approval -->
 </head>
 <body>
 <main class="wrap">
-  <h1>Practice Exam</h1>
+  <h1>Model Tests</h1>
   <p class="muted" style="margin-bottom:16px">Interactive answer sheets. Answer the questions and see your score straight away.</p>
   <form class="filters" id="filters" role="search">
     <label>Search<input type="search" id="f-q" placeholder="e.g. Modelltest 02" maxlength="60"></label>
@@ -20,7 +20,7 @@
     <button type="button" class="btn" id="f-reset">Reset</button>
   </form>
   <p class="muted" id="count" aria-live="polite"></p>
-  <div class="explore-grid" id="list" style="margin-top:12px"></div>
+  <div id="list" style="margin-top:12px"></div>
 </main>
 <script src="assets/site.js"></script>
 <script src="exams/index.js"></script>
@@ -37,8 +37,22 @@
   function draw() {
     const term = q.value.trim().toLowerCase();
     const rows = sortedTests(window.EXAMS).filter((e) => (!lv.value || e.level === lv.value) && (!md.value || e.module === md.value) && (!term || (e.title + " " + (e.description || "")).toLowerCase().includes(term)));
-    list.replaceChildren(...(rows.length ? rows.map(examCard) : [el("div", { class: "empty" }, "No practice exams match your filters.")]));
-    count.textContent = rows.length + (rows.length === 1 ? " practice exam" : " practice exams");
+    if (rows.length) {
+      const modules = md.value ? [md.value] : Object.keys(MODULES);
+      list.replaceChildren(...modules.map((module) => {
+        const moduleRows = rows.filter((e) => e.module === module);
+        if (!moduleRows.length) return null;
+        return el(
+          "section",
+          { class: "module-section", "aria-label": MODULES[module] },
+          el("h2", {}, MODULES[module]),
+          el("div", { class: "explore-grid" }, ...moduleRows.map(examCard)),
+        );
+      }).filter(Boolean));
+    } else {
+      list.replaceChildren(el("div", { class: "empty" }, "No model tests match your filters."));
+    }
+    count.textContent = rows.length + (rows.length === 1 ? " model test" : " model tests");
     const p = new URLSearchParams(); if (lv.value) p.set("level", lv.value); if (md.value) p.set("module", md.value);
     history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
   }
