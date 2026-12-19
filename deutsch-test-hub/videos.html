@@ -20,7 +20,7 @@
     <button type="button" class="btn" id="f-reset">Reset</button>
   </form>
   <p class="muted" id="count" aria-live="polite"></p>
-  <div class="grid" id="list" style="margin-top:12px"></div>
+  <div id="list" style="margin-top:12px"></div>
 </main>
 <script src="assets/site.js"></script>
 <script src="tests/index.js"></script>
@@ -37,7 +37,21 @@
   function draw() {
     const term = q.value.trim().toLowerCase();
     const rows = sortedTests().filter((t) => ytId(t.youtube) && (!lv.value || t.level === lv.value) && (!md.value || t.module === md.value) && (!term || (t.title + " " + (t.description || "")).toLowerCase().includes(term)));
-    list.replaceChildren(...(rows.length ? rows.map(testCard) : [el("div", { class: "empty" }, "No videos match your filters.")]));
+    if (rows.length) {
+      const levels = lv.value ? [lv.value] : LEVELS;
+      list.replaceChildren(...levels.map((level) => {
+        const levelRows = rows.filter((t) => t.level === level);
+        if (!levelRows.length) return null;
+        return el(
+          "section",
+          { class: "level-section", "aria-label": "Goethe " + level },
+          el("h2", {}, "Goethe " + level),
+          el("div", { class: "grid grid-3" }, ...levelRows.map(testCard)),
+        );
+      }).filter(Boolean));
+    } else {
+      list.replaceChildren(el("div", { class: "empty" }, "No videos match your filters."));
+    }
     count.textContent = rows.length + (rows.length === 1 ? " video" : " videos");
     const p = new URLSearchParams(); if (lv.value) p.set("level", lv.value); if (md.value) p.set("module", md.value);
     history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
