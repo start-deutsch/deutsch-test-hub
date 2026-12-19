@@ -30,7 +30,7 @@
 <script src="tests/index.js"></script>
 <script src="exams/index.js"></script>
 <script>
-  renderChrome("");
+  renderChrome("model-tests");
   const lvl = (new URLSearchParams(location.search).get("level") || "").toUpperCase();
   const level = LEVELS.includes(lvl) ? lvl : "A1";
   document.title = "Goethe " + level + " Practice – Deutsch Test Hub";

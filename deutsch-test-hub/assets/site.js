@@ -102,8 +102,7 @@ function examCard(e) {
 function renderChrome(active) {
   const nav = [
     ["index.html", "Home", "home"],
-    ["tests.html", "Model Tests", "tests"],
-    ["exams.html", "Practice Exam", "exams"],
+    ["exams.html", "Model Tests", "model-tests"],
     ["videos.html", "Videos", "videos"],
     ["about.html", "About", "about"],
   ];
