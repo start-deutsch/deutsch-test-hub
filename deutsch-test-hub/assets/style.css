@@ -304,6 +304,8 @@ main.ready-sheet {
 }
 
 @media (max-width: 699px) {
+  .latest-practice,
+  .home-cols > .panel { padding: 12px; }
   .grid-3,
   .explore-grid,
   .features,
