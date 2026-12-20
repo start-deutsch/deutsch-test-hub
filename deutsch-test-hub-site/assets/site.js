@@ -97,7 +97,7 @@ function examCard(e) {
   return el(
     "article",
     { class: "explore-card" + levelClass },
-    el("p", { class: "kicker" }, `Goethe ${e.level} · ${MODULES[e.module] || e.module}`),
+    el("div", { class: "tags" }, el("span", { class: "tag red" }, e.level), el("span", { class: "tag" }, MODULES[e.module] || e.module)),
     el("h3", {}, e.title),
     el("p", { class: "muted" }, e.description || "Interactive practice quiz"),
     el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(e.id) }, "Start Practice"),
