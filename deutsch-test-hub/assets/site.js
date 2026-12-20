@@ -89,9 +89,14 @@ function icon(name) {
 
 /** Card for a practice exam (interactive answer sheet). */
 function examCard(e) {
+  const levelClass = e.level === "A1"
+    ? " explore-card-a1"
+    : e.level === "A2"
+      ? " explore-card-a2"
+      : "";
   return el(
     "article",
-    { class: "explore-card" },
+    { class: "explore-card" + levelClass },
     el("p", { class: "kicker" }, `Goethe ${e.level} · ${MODULES[e.module] || e.module}`),
     el("h3", {}, e.title),
     el("p", { class: "muted" }, e.description || "Interactive practice quiz"),

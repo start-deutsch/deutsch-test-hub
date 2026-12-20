@@ -216,7 +216,12 @@ main.wrap, main > .wrap.pull-up { padding-bottom: 48px; }
 .exam-skill-card { min-height: 120px; padding: 15px 30px; border-radius: 24px; background: #1d2b55; color: #fff; }
 .exam-skill-card h3 { margin: 0 0 10px; color: #ffd13d; font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.1; }
 .exam-skill-card p { margin: 0; max-width: 22em; font-size: 0.9rem; line-height: 1.5; color: #eef3ff; }
-.explore-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.explore-card { background: #fff; border: 0; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 7px 0 #d8dae0, 0 12px 20px rgba(17,24,39,.12); transition: transform .18s ease, box-shadow .18s ease; }
+.explore-card:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #d8dae0, 0 16px 24px rgba(17,24,39,.16); }
+.explore-card-a1 { background: #fde8ea; box-shadow: 0 7px 0 #d9adb3, 0 12px 20px rgba(200,16,46,.16); }
+.explore-card-a1:hover { box-shadow: 0 10px 0 #d9adb3, 0 16px 24px rgba(200,16,46,.2); }
+.explore-card-a2 { background: #fbf1d3; box-shadow: 0 7px 0 #d7c58f, 0 12px 20px rgba(148,106,0,.16); }
+.explore-card-a2:hover { box-shadow: 0 10px 0 #d7c58f, 0 16px 24px rgba(148,106,0,.2); }
 .explore-card .kicker { margin: 0; color: #b92b27; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; text-transform: uppercase; }
 .explore-card h3 { font-size: 1.3rem; margin: 14px 0 10px; }
 .explore-card .muted { margin: 0 0 16px; font-size: 1rem; }
