@@ -103,7 +103,8 @@ function renderChrome(active) {
   const nav = [
     ["index.html", "Home", "home"],
     ["exams.html", "Model Tests", "model-tests"],
-    ["videos.html", "Videos", "videos"],
+    ["videos.html", "Video Library", "videos"],
+    ["study-guides.html", "Study Guides", "study-guides"],
     ["about.html", "About", "about"],
   ];
   const search = el(

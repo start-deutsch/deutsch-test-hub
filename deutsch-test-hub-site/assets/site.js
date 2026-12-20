@@ -104,7 +104,8 @@ function renderChrome(active) {
     ["index.html", "Home", "home"],
     ["tests.html", "Model Tests", "tests"],
     ["exams.html", "Practice Exam", "exams"],
-    ["videos.html", "Videos", "videos"],
+    ["videos.html", "Video Library", "videos"],
+    ["study-guides.html", "Study Guides", "study-guides"],
     ["about.html", "About", "about"],
   ];
   const search = el(
