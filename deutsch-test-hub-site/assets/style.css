@@ -190,6 +190,7 @@ main > .hero { position: relative; overflow: hidden; color: #fff; padding: 36px 
 .latest-practice { margin-top: 18px; }
 .latest-practice-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .latest-practice-grid .explore-card { min-height: 240px; }
+.latest-practice-grid .explore-card h3 { margin: 0 0 0; transform: translateY(-12px); }
 
 .features { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 18px; background: #e8eef6; border-radius: 12px; padding: 18px; }
 @media (min-width: 900px) { .features { grid-template-columns: repeat(4, 1fr); } }
@@ -229,7 +230,7 @@ main.wrap, main > .wrap.pull-up { padding-bottom: 48px; }
 .explore-card-a2 { background: #fbf1d3; box-shadow: none; }
 .explore-card .tag { padding: 3px 10px; font-size: 0.9rem; }
 .explore-card h3 { font-size: 1.3rem; margin: 14px 0 10px; }
-.explore-card .muted { margin: 0 0 16px; font-size: 1rem; }
+.explore-card .muted { margin: 0 0 8px; font-size: 0.85rem; }
 .explore-card .btn { margin-top: auto; }
 .more-row { margin: 16px 0 0; }
 @media (max-width: 899px) { .site-header nav a { padding: 10px 10px; font-size: 0.9rem; } }

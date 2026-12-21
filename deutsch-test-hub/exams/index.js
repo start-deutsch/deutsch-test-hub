@@ -20,7 +20,7 @@ window.EXAMS = [
     level: "A1",
     module: "lesen",
     date: "2026-12-24",
-    description: "Interactive online exam.",
+    description: "15 questions - Interactive online exam.",
     page: "exams/a1-lesen-06/index.html",
   },
   {
