@@ -225,8 +225,8 @@ main.wrap, main > .wrap.pull-up { padding-bottom: 48px; }
 .exam-skill-card h3 { margin: 0 0 24px; color: #ffd13d; font-size: clamp(1.65rem, 2.2vw, 2.15rem); line-height: 1.1; }
 .exam-skill-card p { margin: 0; max-width: 22em; font-size: clamp(1rem, 1.35vw, 1.28rem); line-height: 1.55; color: #eef3ff; }
 .explore-card { background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 8px 22px rgba(17, 17, 17, 0.12); }
-.explore-card-a1 { background: #fde8ea; }
-.explore-card-a2 { background: #fbf1d3; }
+.explore-card-a1 { background: #fde8ea; box-shadow: none; }
+.explore-card-a2 { background: #fbf1d3; box-shadow: none; }
 .explore-card .tag { padding: 3px 10px; font-size: 0.9rem; }
 .explore-card h3 { font-size: 1.3rem; margin: 14px 0 10px; }
 .explore-card .muted { margin: 0 0 16px; font-size: 1rem; }
