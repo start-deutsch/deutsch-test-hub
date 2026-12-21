@@ -15,13 +15,23 @@
 window.TESTS = [
   {
     id: "a1-hoeren-modelltest-10",
-    exam: "a1-horen-10",
+    exam: "a1-hoeren-modelltest-10",
     title: "Goethe A1 Hören Modelltest 10",
     level: "A1",
     module: "hoeren",
     date: "2026-12-20",
     youtube: "https://youtu.be/yVl3Pyb9_ek",
     description: "Goethe A1 Hören Modelltest 10 with an interactive answer sheet.",
+  },
+{
+    id: "a2-lesen-modelltest-02",
+    exam: "a2-lesen-modelltest-02",
+    title: "Goethe A2 Lesen Modelltest 02",
+    level: "A2",
+    module: "lesen",
+    date: "2026-12-16",
+    youtube: "https://youtu.be/c7Jytm_Jils",
+    description: "Sample video entry. Add your YouTube link in tests/index.js.",
   },
   {
     id: "a2-hoeren-modelltest-02",
