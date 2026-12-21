@@ -331,6 +331,10 @@ main.ready-sheet {
   .explore-card h3 { font-size: 1rem; margin: 8px 0; }
   .explore-card .muted { font-size: 0.85rem; margin-bottom: 10px; }
   .explore-card .btn { min-height: 40px; padding: 6px 8px; font-size: 0.8rem; }
+  .explore-card { padding: 12px; }
+  .latest-practice-grid .explore-card,
+  .explore-grid .explore-card { min-height: 170px; padding: 20px 12px 12px; }
+  .explore-card .btn { margin-top: 8px; }
 }
 
 @media (max-width: 519px) {

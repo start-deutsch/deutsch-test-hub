@@ -202,6 +202,9 @@ main.wrap, main > .wrap.pull-up { padding-bottom: 48px; }
 
 /* fixes */
 @media (max-width: 699px) {
+  .latest-practice-grid .explore-card,
+  .explore-grid .explore-card { min-height: 170px; padding: 20px 12px 12px; }
+  .explore-card .btn { margin-top: 8px; }
   .hero .flag { display: none; }
   main > .hero { border-top: 5px solid; border-image: linear-gradient(90deg, #111 0 33%, var(--red) 33% 66%, var(--gold) 66%) 1; padding-top: 28px; }
 }
