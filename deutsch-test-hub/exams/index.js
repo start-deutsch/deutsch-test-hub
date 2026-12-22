@@ -6,7 +6,7 @@
   id:          folder name, lowercase, no spaces, e.g. "a1-horen-exam-02"
   title:       shown on the site
   level:       "A1", "A2", "B1" or "B2"
-  module:      "hoeren", "lesen", "schreiben" or "sprechen"
+  module:      "hoeren", "lesen", "hoeren_lesen", "schreiben" or "sprechen"
   date:        publish date as YYYY-MM-DD
   description: optional one-line text
   page:        optional. Path to a standalone ready-made answer sheet HTML page, used instead of exam.js.
