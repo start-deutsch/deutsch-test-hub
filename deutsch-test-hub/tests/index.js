@@ -6,6 +6,7 @@
   title:       shown on the site
   level:       "A1", "A2", "B1" or "B2"
   module:      "hoeren", "lesen", "schreiben" or "sprechen"
+  modules:     optional array for a combined test, e.g. ["hoeren", "lesen"]
   date:        publish date as YYYY-MM-DD
   youtube:     YouTube link or the 11-character video ID
   description: optional one-line text
@@ -13,6 +14,16 @@
                When set, the video page shows a "Practice this test online" button.
 */
 window.TESTS = [
+  {
+    id: "a1-hoeren-lesen-modelltest-03",
+    exam: "a1-hoeren-lesen-modelltest-03",
+    title: "Goethe A1 Hören & Lesen Modelltest 03",
+    level: "A1",
+    modules: ["hoeren", "lesen"],
+    date: "2026-12-28",
+    youtube: "https://youtu.be/yVl3Pyb9_ek",
+    description: "Goethe A1 Hören Lesen Modelltest 10 with an interactive answer sheet.",
+  },
   {
     id: "a1-hoeren-modelltest-10",
     exam: "a1-hoeren-modelltest-10",

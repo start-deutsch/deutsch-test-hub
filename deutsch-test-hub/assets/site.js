@@ -52,6 +52,10 @@ function el(tag, attrs, ...kids) {
   return node;
 }
 
+function moduleTagElements(e) {
+  return examModuleKeys(e).map((key) => el("span", { class: "tag" }, MODULES[key] || key));
+}
+
 /** Accepts a bare 11-character video ID or a normal YouTube link. Returns the ID or "". */
 function ytId(input) {
   const v = String(input || "").trim();
@@ -89,7 +93,7 @@ function testCard(t) {
     el(
       "div",
       { class: "card-body" },
-      el("div", { class: "tags" }, el("span", { class: "tag red" }, t.level), el("span", { class: "tag" }, MODULES[t.module] || t.module)),
+      el("div", { class: "tags" }, el("span", { class: "tag red" }, t.level), ...moduleTagElements(t)),
       el("h3", {}, t.title),
       el("p", { class: "meta" }, formatDate(t.date)),
     ),

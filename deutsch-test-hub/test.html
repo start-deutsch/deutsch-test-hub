@@ -35,7 +35,7 @@
     page.append(
       vid ? videoPlayer(vid, t.title) : el("div", { class: "video video-missing" }, "The video for this test will be added soon."),
       el("div", { class: "page-head" },
-        el("div", { class: "tags" }, el("span", { class: "tag red" }, t.level), el("span", { class: "tag" }, MODULES[t.module] || t.module)),
+        el("div", { class: "tags" }, el("span", { class: "tag red" }, t.level), ...moduleTagElements(t)),
         el("h1", {}, t.title),
         t.description ? el("p", { class: "muted" }, t.description) : null,
         vid ? el("p", { class: "linkrow" }, el("a", { href: "https://www.youtube.com/watch?v=" + vid, target: "_blank", rel: "noopener" }, "Watch on YouTube")) : null,
