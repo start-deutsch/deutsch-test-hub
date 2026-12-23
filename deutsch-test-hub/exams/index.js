@@ -20,7 +20,7 @@ window.EXAMS = [
     level: "A1",
     module: "lesen",
     date: "2026-12-24",
-    description: "15 Questions | Interactive online exam.",
+    description: "Interactive Online Exam with 15 Questions",
     page: "exams/a1-lesen-06/index.html",
   },
   {
@@ -29,7 +29,7 @@ window.EXAMS = [
     level: "A1",
     module: "hoeren",
     date: "2026-12-20",
-    description: "15 Questions | Interactive online exam.",
+    description: "Interactive Online Exam with 15 Questions",
     page: "exams/a1-horen-10/index.html",
     test: "a1-hoeren-modelltest-10",
   },
@@ -39,7 +39,7 @@ window.EXAMS = [
     level: "A2",
     module: "lesen",
     date: "2026-12-16",
-    description: "20 Questions | Interactive online exam.",
+    description: "Interactive Online Exam with 20 Questions",
     page: "exams/a2-lesen-02/index.html",
   },
   {
@@ -48,7 +48,7 @@ window.EXAMS = [
     level: "A2",
     module: "hoeren",
     date: "2026-12-12",
-    description: "20 Questions | Interactive online exam.",
+    description: "Interactive Online Exam with 20 Questions",
     page: "exams/a2-horen-02/index.html",
   },
   {
@@ -57,7 +57,7 @@ window.EXAMS = [
     level: "A2",
     module: "hoeren",
     date: "2026-11-18",
-    description: "20 Questions | Interactive online exam.",
+    description: "Interactive Online Exam with 20 Questions",
     page: "exams/a2-horen-01/index.html", // ready-made answer sheet page
   },
 ];
