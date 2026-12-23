@@ -100,7 +100,7 @@ function examCard(e) {
     { class: "explore-card" + levelClass },
     el("h3", {}, `Goethe ${e.level} · ${MODULES[e.module] || e.module}`, el("br"), modelTest),
     el("p", { class: "muted" }, e.description || "Interactive practice quiz"),
-    el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(e.id) }, "Start Practice"),
+    el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(e.id) }, "Start Exam"),
   );
 }
 
