@@ -21,7 +21,7 @@ window.TESTS = [
     level: "A1",
     modules: ["hoeren", "lesen"],
     date: "2026-12-28",
-    youtube: "https://youtu.be/yVl3Pyb9_ek",
+    youtube: "https://youtu.be/u9HjDsRI6Ms",
     description: "Goethe A1 Hören Lesen Modelltest 10 with an interactive answer sheet.",
   },
   {
