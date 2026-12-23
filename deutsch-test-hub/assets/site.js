@@ -14,6 +14,23 @@ function examModuleKeys(e) {
   return Array.isArray(e.modules) ? e.modules : [e.module].filter(Boolean);
 }
 
+function examModuleGroupKey(e) {
+  return examModuleKeys(e).join("_");
+}
+
+function examModuleGroups(exams) {
+  const groups = new Set(exams.map(examModuleGroupKey));
+  return [
+    ...Object.keys(MODULES).filter((module) => groups.has(module)),
+    ...[...groups].filter((module) => module.includes("_")).sort(),
+  ];
+}
+
+function examModuleGroupLabel(key) {
+  const names = key.split("_").map((module) => MODULES[module] || module);
+  return names.length < 2 ? names[0] || "" : names.length === 2 ? names.join(" & ") : names.slice(0, -1).join(", ") + " & " + names[names.length - 1];
+}
+
 function examModuleLabel(e) {
   const names = examModuleKeys(e).map((key) => MODULES[key] || key);
   return names.join(" | ");

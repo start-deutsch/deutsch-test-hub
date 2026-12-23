@@ -38,16 +38,17 @@
   document.getElementById("intro").textContent = "Take interactive model tests and watch model test videos for Goethe " + level + ".";
   const order = Object.keys(MODULES);
   const exams = (window.EXAMS || []).filter((e) => e.level === level)
-    .sort((a, b) => order.indexOf(examModuleKeys(a)[0]) - order.indexOf(examModuleKeys(b)[0]) || a.title.localeCompare(b.title));
+    .sort((a, b) => order.indexOf(examModuleKeys(a)[0]) - order.indexOf(examModuleKeys(b)[0]) || examModuleGroupKey(a).localeCompare(examModuleGroupKey(b)) || a.title.localeCompare(b.title));
   const tests = sortedTests().filter((t) => t.level === level);
   if (exams.length) {
-    document.getElementById("exams").replaceChildren(...Object.keys(MODULES).map((module) => {
-      const moduleRows = exams.filter((e) => examModuleKeys(e).includes(module));
+    const modules = examModuleGroups(exams);
+    document.getElementById("exams").replaceChildren(...modules.map((module) => {
+      const moduleRows = exams.filter((e) => examModuleGroupKey(e) === module);
       if (!moduleRows.length) return null;
       return el(
         "section",
-        { class: "module-section", "aria-label": MODULES[module] },
-        el("h2", {}, MODULES[module]),
+        { class: "module-section", "aria-label": examModuleGroupLabel(module) },
+        el("h2", {}, examModuleGroupLabel(module)),
         el("div", { class: "explore-grid" }, ...moduleRows.map(examCard)),
       );
     }).filter(Boolean));
