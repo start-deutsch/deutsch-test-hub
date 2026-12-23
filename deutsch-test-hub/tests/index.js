@@ -22,7 +22,7 @@ window.TESTS = [
     modules: ["hoeren", "lesen"],
     date: "2026-12-28",
     youtube: "https://youtu.be/u9HjDsRI6Ms",
-    description: "Goethe A1 Hören Lesen Modelltest 10 with an interactive answer sheet.",
+    description: "Goethe A1 Hören Lesen Modelltest 03 with an interactive answer sheet.",
   },
   {
     id: "a1-hoeren-modelltest-10",
