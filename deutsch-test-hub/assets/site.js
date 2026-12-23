@@ -10,6 +10,15 @@ const SITE = {
 const MODULES = { hoeren: "Hören", lesen: "Lesen", schreiben: "Schreiben", sprechen: "Sprechen" };
 const LEVELS = ["A1", "A2", "B1", "B2"];
 
+function examModuleKeys(e) {
+  return Array.isArray(e.modules) ? e.modules : [e.module].filter(Boolean);
+}
+
+function examModuleLabel(e) {
+  const names = examModuleKeys(e).map((key) => MODULES[key] || key);
+  return names.join(" | ");
+}
+
 /** Builds a DOM element. Text is always inserted as text, never as HTML. */
 function el(tag, attrs, ...kids) {
   const node = document.createElement(tag);
@@ -98,7 +107,7 @@ function examCard(e) {
   return el(
     "article",
     { class: "explore-card" + levelClass },
-    el("h3", {}, `Goethe ${e.level} · ${MODULES[e.module] || e.module}`, el("br"), modelTest),
+    el("h3", {}, `Goethe ${e.level} · ${examModuleLabel(e)}`, el("br"), modelTest),
     el("p", { class: "muted" }, e.description || "Interactive practice quiz"),
     el("a", { class: "btn primary", href: "exam.html?id=" + encodeURIComponent(e.id) }, "Start Exam"),
   );

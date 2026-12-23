@@ -36,11 +36,11 @@
   const list = document.getElementById("list"), count = document.getElementById("count");
   function draw() {
     const term = q.value.trim().toLowerCase();
-    const rows = sortedTests(window.EXAMS).filter((e) => (!lv.value || e.level === lv.value) && (!md.value || e.module === md.value) && (!term || (e.title + " " + (e.description || "")).toLowerCase().includes(term)));
+    const rows = sortedTests(window.EXAMS).filter((e) => (!lv.value || e.level === lv.value) && (!md.value || examModuleKeys(e).includes(md.value)) && (!term || (e.title + " " + (e.description || "")).toLowerCase().includes(term)));
     if (rows.length) {
-      const modules = md.value ? [md.value] : Object.keys(MODULES);
+      const modules = md.value ? [md.value] : Object.keys(MODULES).filter((module) => rows.some((e) => examModuleKeys(e).includes(module)));
       list.replaceChildren(...modules.map((module) => {
-        const moduleRows = rows.filter((e) => e.module === module);
+        const moduleRows = rows.filter((e) => examModuleKeys(e).includes(module));
         if (!moduleRows.length) return null;
         return el(
           "section",

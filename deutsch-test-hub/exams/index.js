@@ -6,7 +6,8 @@
   id:          folder name, lowercase, no spaces, e.g. "a1-horen-exam-02"
   title:       shown on the site
   level:       "A1", "A2", "B1" or "B2"
-  module:      "hoeren", "lesen", "hoeren_lesen", "schreiben" or "sprechen"
+  module:      "hoeren", "lesen", "schreiben" or "sprechen"
+  modules:     optional array for a combined exam, e.g. ["hoeren", "lesen"]
   date:        publish date as YYYY-MM-DD
   description: optional one-line text
   page:        optional. Path to a standalone ready-made answer sheet HTML page, used instead of exam.js.
@@ -14,6 +15,15 @@
                When set, the exam page shows a "Watch the model test video" link.
 */
 window.EXAMS = [
+  {
+    id: "a1-horen-lesen-03",
+    title: "A1 Hören & Lesen Modelltest 03",
+    level: "A1",
+    modules: ["hoeren", "lesen"],
+    date: "2026-12-28",
+    description: "Interactive Online Exam with 15 Questions",
+    page: "exams/a1-horen-lesen-03/index.html",
+  },
   {
     id: "a1-lesen-06",
     title: "A1 Lesen Modelltest 06",

@@ -34,7 +34,7 @@
     } else {
       page.append(
         el("div", { class: "page-head" },
-          el("div", { class: "tags" }, el("span", { class: "tag red" }, e.level), el("span", { class: "tag" }, MODULES[e.module] || e.module)),
+          el("div", { class: "tags" }, el("span", { class: "tag red" }, e.level), el("span", { class: "tag" }, examModuleLabel(e))),
           el("h1", {}, e.title),
           e.description ? el("p", { class: "muted" }, e.description) : null,
           video ? el("p", { class: "linkrow" }, el("a", { class: "btn", href: "test.html?id=" + encodeURIComponent(video.id) }, "Watch the model test video")) : null,
