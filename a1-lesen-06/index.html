@@ -1,0 +1,283 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>A1 Lesen Antwortbogen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one narrow exam sheet, a sticky control bar, ruled sections with bubble-style answer marks. */
+:root{
+  --bg:#E9ECF2; --paper:#FBFBFD; --ink:#16203A; --muted:#566079; --rule:#CBD1DE;
+  --mark:#F2C233; --ok:#157345; --ok-bg:#DDF1E6; --bad:#B8342A; --bad-bg:#F9E0DD; --skip-bg:#FFF4D1;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E121C; --paper:#161B29; --ink:#E7EBF5; --muted:#9AA3BA; --rule:#2B3550;
+  --mark:#F2C233; --ok:#52C58B; --ok-bg:#17372A; --bad:#FF8176; --bad-bg:#3E1F1F; --skip-bg:#3A3217; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font-body);
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+.wrap{max-width:780px;margin:0 auto}
+.workspace{max-width:1376px;margin:22px auto 0;padding:0 18px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}
+.video-column{position:sticky;top:104px;min-width:0;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px}
+.video-column h2{margin:0 0 4px;font:600 1.25rem/1.2 var(--font-body)}
+.video-column .hint{margin:0 0 13px;color:var(--muted);font-size:.88rem}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#111827;border:1px solid var(--rule);overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-column .video-note{margin:10px 0 0;color:var(--muted);font-size:.82rem}
+.exam-column{min-width:0}
+.exam-column .wrap{width:100%;max-width:none}
+.exam-column .intro{margin-top:0}
+.exam-column .teil{margin-top:14px}
+.exam-column .result{margin-top:0;margin-bottom:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--ink);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:1376px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.brand{min-width:0}
+.brand h1{margin:0;font:600 1.05rem/1.2 var(--font-body);letter-spacing:.01em}
+.brand p{margin:2px 0 0;font:500 .72rem/1.3 var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{font:600 .85rem var(--font-mono);font-variant-numeric:tabular-nums;padding-right:4px}
+button.btn{font:600 .85rem var(--font-body);padding:9px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:4px;cursor:pointer}
+button.btn.primary{background:var(--ink);color:var(--paper)}
+button.btn:hover{background:var(--mark);color:#16203A;border-color:var(--ink)}
+button.btn.danger{border-color:var(--bad);color:var(--bad)}
+button.btn.danger:hover{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.progress{height:4px;background:var(--rule);margin-top:10px;max-width:1376px;margin-inline:auto}
+.progress i{display:block;height:100%;width:0;background:var(--mark);transition:width .2s}
+
+.result{margin:20px 0 0;padding:18px 20px;border:2px solid var(--ink);background:var(--paper)}
+.result[hidden]{display:none}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.score b{font:600 2.6rem/1 var(--font-mono);font-variant-numeric:tabular-nums}
+.score span{color:var(--muted);font-size:.95rem}
+.verdict{font-weight:600}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)}
+.parts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 0;padding:0;list-style:none;font:500 .82rem var(--font-mono);font-variant-numeric:tabular-nums}
+.parts li{color:var(--muted)} .parts b{color:var(--ink)}
+
+.intro{margin:22px 0 0;color:var(--muted);font-size:.92rem}
+section.teil{margin-top:28px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink)}
+.teil-h{padding:16px 20px 12px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.teil-h h2{margin:0;font:600 1.3rem/1.2 var(--font-body)}
+.teil-h p{margin:0;font-size:.88rem;color:var(--muted)}
+.teil-h .t{font:500 .75rem var(--font-mono);color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+
+.q{padding:16px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.q:last-child{border-bottom:0}
+.q .n{font:600 1.15rem/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.q .body{min-width:0}
+.q .prompt{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.q.ok{background:var(--ok-bg)} .q.bad{background:var(--bad-bg)} .q.skip{background:var(--skip-bg)}
+.q .tag{display:none;font:600 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.res .q.ok .tag,.res .q.bad .tag,.res .q.skip .tag{display:inline}
+.q.ok .tag{color:var(--ok)} .q.bad .tag{color:var(--bad)} .q.skip .tag{color:var(--muted)}
+
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt label{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid transparent;border-radius:4px;cursor:pointer;overflow-wrap:anywhere}
+.opt label:hover{border-color:var(--rule)}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 .8rem var(--font-mono);text-transform:lowercase;background:var(--paper);color:var(--ink)}
+.opt input:checked + label .bub{background:var(--ink);color:var(--paper)}
+.opt input:checked + label{border-color:var(--ink)}
+.opt input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.res .opt.key label{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.res .opt.key .bub{border-color:var(--ok);background:var(--ok);color:#fff}
+.res .opt.wrong label{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.res .opt.wrong .bub{border-color:var(--bad);background:var(--bad);color:#fff}
+.opts.row .opt{flex:1 1 140px}
+
+.why{display:none;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ink);background:var(--bg);font-size:.88rem;color:var(--ink)}
+.why em{font-style:normal;color:var(--muted);font-family:var(--font-mono);font-size:.74rem;display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.res .why{display:block}
+
+.ex{padding:14px 20px;border-bottom:1px dashed var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px;color:var(--muted);font-size:.92rem}
+.ex .n{font:600 .75rem/1.9 var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.ex b{color:var(--ink)}
+
+.legend{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;list-style:none;font-size:.86rem}
+.legend li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.legend b{font:600 .85rem var(--font-mono);flex:none;width:1.2em}
+.legend span{min-width:0;overflow-wrap:anywhere}
+.day{padding:14px 20px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2.6rem minmax(0,1fr);column-gap:6px}
+.day:last-child{border-bottom:0}
+.day .n{font:600 1.15rem/1.8 var(--font-mono)}
+.day .dn{margin:0 0 6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);font:600 .9rem var(--font-mono);cursor:pointer;background:var(--paper)}
+.chip input:checked + label{background:var(--ink);color:var(--paper)}
+.chip input:focus-visible + label{outline:3px solid var(--mark);outline-offset:2px}
+.chip.used label{opacity:.35;border-style:dashed}
+.res .chip.key label{border-color:var(--ok);background:var(--ok);color:#fff;opacity:1}
+.res .chip.wrong label{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}
+
+footer{margin-top:24px;color:var(--muted);font-size:.8rem}
+@media (max-width:480px){
+  .q,.ex,.day{grid-template-columns:2.1rem minmax(0,1fr);padding-inline:14px}
+  .teil-h,.legend{padding-inline:14px}
+  .chip label{width:40px;height:40px}
+}
+@media (max-width:900px){
+  .workspace{grid-template-columns:minmax(0,1fr);max-width:780px;margin-top:12px}
+  .video-column{position:static}
+}
+@media (max-width:480px){
+  .workspace{padding:0 10px;gap:12px}
+  .video-column{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.fig{position:relative;margin:0;background:var(--bg);border-radius:4px;overflow:hidden}
+.fig .pic{display:block;width:100%;height:auto;aspect-ratio:455/235;object-fit:cover}
+.lt{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 .85rem var(--font-mono);text-transform:lowercase}
+.exrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mini{height:38px;width:auto;border-radius:3px;vertical-align:middle}
+.opts.imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts.imgs .opt label{flex-direction:column;align-items:stretch;gap:6px;padding:6px}
+.opts.imgs .pic{width:100%;height:110px;object-fit:contain;background:#fff;border-radius:4px}
+.opts.imgs .cap{display:flex;justify-content:center;min-width:0}
+@media(max-width:480px){.gallery{padding-inline:14px;gap:6px}.opts.imgs{gap:6px}.opts.imgs .pic{height:72px}.opts.imgs .cap span:last-child{font-size:.72rem}.bub{width:24px;height:24px}}
+
+.passage{margin:0;padding:14px 20px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--ok) 7%,var(--paper));font-size:.95rem}
+.passage p{margin:0 0 .6em}.passage p:last-child{margin:0}
+.passage .sal{font-weight:600}
+.floors{width:100%;border-collapse:collapse;margin:0;font-size:.9rem}
+.floors th,.floors td{padding:8px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.floors th{width:7.5em;font:600 .85rem var(--font-mono);white-space:nowrap}
+.floors tr:last-child th,.floors tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--ok) 7%,var(--paper))}
+.ads{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--rule)}
+.ads li{padding:10px 20px;border-bottom:1px solid var(--rule);font-size:.9rem;display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 6px}
+.ads li:last-child{border-bottom:0}
+.ads b.l{font:600 .9rem var(--font-mono)}
+.ads .at{font-weight:600}
+.ads .ad{display:block;color:var(--muted);overflow-wrap:anywhere}
+.ads li.exm{opacity:.75;background:var(--bg)}
+@media(max-width:480px){.passage,.ads li{padding-inline:14px}.floors th,.floors td{padding:6px 8px}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <div class="brand"><h1>Goethe A1 · Lesen · Modelltest 06</h1><p>Modelltest · 15 Aufgaben · Antwortbogen</p></div>
+  <div class="ctrl">
+    <span class="count" id="count">0 / 15</span>
+    <button class="btn primary" id="check" type="button">Check answers</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+</div><div class="progress"><i id="bar"></i></div></div>
+<div class="workspace">
+ <aside class="video-column" aria-label="Model test video player">
+  <h2>Watch the exam video</h2>
+  <p class="hint">Play the A1 Lesen model test here, then mark your answers in the answer sheet beside it.</p>
+  <div class="video-frame" id="videoFrame">
+   <iframe src="https://www.youtube-nocookie.com/embed/wdRQ_fjHqoE?rel=0" title="Start Deutsch A1 Lesen Modelltest" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="video-note">If the embedded player is unavailable, <a href="https://youtu.be/wdRQ_fjHqoE" target="_blank" rel="noopener noreferrer" style="color:var(--bad);font-weight:700">watch this video on YouTube</a>.</p>
+ </aside>
+ <main class="exam-column">
+
+<div class="wrap" id="root">
+  <div class="result" id="result" hidden></div>
+  <p class="intro">Read the texts and mark one answer per question. Your marks are kept in this browser. Check answers shows the key, your score and the line from the text that decides each question.</p>
+  <div id="sheet"></div>
+  <footer>Goethe A1 Lesen Modelltest 06. Texts typed from the model-test slides. Unofficial practice material.</footer>
+</div>
+ </main>
+</div>
+<script>
+const SECTIONS=[{"id": 1, "title": "Lesen Teil 1", "sub": "Eine E-Mail · Aufgaben 1 bis 5 · Richtig oder Falsch", "kind": "abc", "passage": ["Von: jocheng@gmt.com · An: alice33@freenet.de", "Hallo Alice,", "hast Du die Stellenangebote unter www.jobboerse.kassel.de heute schon gelesen? Da sind gute Sachen drin: Die Stadt Kassel sucht Studenten für eine Sportfreizeit mit Jugendlichen. Das ist doch etwas für uns, ich finde, da bewerben wir uns. Was meinst Du? Man kann sich per E-Mail bewerben, bis zum 30. Mai.", "Und dann gibt es auch noch Kellnerjobs in verschiedenen Hotels, da kann man zwar mehr verdienen, aber die Arbeit ist natürlich nicht so lustig. Rufst Du mich an, wenn Du die Anzeigen gelesen hast?<br>Ciao, Jochen"], "qs": [{"n": 1, "q": "Jochen hat die Angebote in der Zeitung gefunden.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "F", "why": "Er hat sie im Internet gefunden: „unter www.jobboerse.kassel.de“."}, {"n": 2, "q": "Jochen möchte gern mit Jungen und Mädchen Sport machen.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "„Sportfreizeit mit Jugendlichen“, also mit Jungen und Mädchen."}, {"n": 3, "q": "Die Bewerbung für die Sportfreizeit muss bis Ende Mai bei der Stadt Kassel sein.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "„Man kann sich per E-Mail bewerben, bis zum 30. Mai.“"}, {"n": 4, "q": "Der Lohn in der Sportfreizeit ist höher als im Hotel.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "F", "why": "Bei den Kellnerjobs in Hotels „kann man mehr verdienen“."}, {"n": 5, "q": "In den Hotels kann man im Restaurant arbeiten.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "„Kellnerjobs in verschiedenen Hotels“."}]}, {"id": 2, "title": "Lesen Teil 2", "sub": "Anzeigen und Internetseiten · Aufgaben 6 bis 10 · a oder b", "kind": "abc", "qs": [{"n": 6, "q": "Sie suchen ein günstiges Restaurant für die Geburtstagsparty Ihrer Tochter.", "o": {"a": "Schiffer's Gasthof", "b": "Mac Duffel"}, "k": "b", "why": "Mac Duffel: Platz für die Kleinen, Pommes, Würstchen, Clowns und „für große Gruppen (ab 25) besonderer Preisnachlass“. Schiffer's Gasthof hat keinen Preisvorteil.", "ctx": ["A · Schiffer's Gasthof am See: Gute bürgerliche Küche im Gartenrestaurant. Besonders zu empfehlen: Frischer Seefisch! Kinder-Spielplatz neben dem Haus. Für Gruppen bitte reservieren! Tel: 089 77 345", "B · Mac Duffel macht's möglich! Am Montag- und Donnerstagnachmittag ist bei uns Platz für die Kleinen. Pommes frites und Luftballons, Würstchen und Clowns. Melden Sie sich an und erklären Sie uns Ihre Wünsche. Für große Gruppen (ab 25) besonderer Preisnachlass! Tel: 089 645388 – www.macduf.com"]}, {"n": 7, "q": "Sie suchen einen deutschen Brieffreund. Er soll in Süddeutschland wohnen.", "o": {"a": "A · Jens", "b": "B · Georg"}, "k": "a", "why": "Jens (17) wohnt in Bayern, das liegt in Süddeutschland. Georg sucht eine Brieffreundin in Italien.", "ctx": ["A · Hallo, hier ist Jens. Ich suche Brieffreunde und -freundinnen, wer schreibt mir auf Deutsch oder Englisch? Ich bin 17 Jahre alt und wohne in Bayern. jens3@t-online.de", "B · Brieffreundin gesucht! Ich heiße Georg, bin 18, suche eine Brieffreundin in Italien. Ich kann schon ein bisschen Italienisch. g.hansen@libero.de"]}, {"n": 8, "q": "Sie sind in Berlin und möchten die Stadt besichtigen. Wo finden Sie Informationen?", "o": {"a": "www.citytours.com", "b": "www.infoberlin.com"}, "k": "a", "why": "www.citytours.com: Stadtplan, Stadtrundfahrt per Schiff, Historische Führungen, Stadtrundfahrt mit Bus. Die andere Seite zeigt nur Unterkünfte.", "ctx": ["a · www.citytours.com: Stadtplan, Stadtrundfahrt per Schiff, Historische Führungen, Stadtrundfahrt mit Bus", "b · www.infoberlin.com: Hotels, Pensionen, Bed and Breakfast, Jugendherbergen"]}, {"n": 9, "q": "Sie suchen Informationen über den Starnberger See nicht weit von München. Wo finden Sie die?", "o": {"a": "www.muencheninfo.de", "b": "www.seefeld.com"}, "k": "a", "why": "www.muencheninfo.de nennt „die Seen“ bei München. www.seefeld.com zeigt nur Ferienwohnungen mit Fotos, Preisen und Adressen.", "ctx": ["a · www.muencheninfo.de: die Stadt, die Sehenswürdigkeiten, die Seen", "b · www.seefeld.com: Ferienwohnungen, Fotos, Preise, Adressen"]}, {"n": 10, "q": "Sie möchten für den Urlaub ein Apartment am Meer mieten. Wo können Sie das?", "o": {"a": "www.nordsee.de", "b": "www.seenplatte.de"}, "k": "a", "why": "www.nordsee.de listet „Ferienwohnungen“ an der Küste. www.seenplatte.de ist Seenlandschaft mit Hotels und Pensionen, nicht Meer.", "ctx": ["a · www.nordsee.de: Küste, Wattenmeer, Schiffe, Ferienwohnungen, Inseln", "b · www.seenplatte.de: geografische Karte, Verkehrsverbindungen, Schifffahrpläne, Hotels, Pensionen"]}]}, {"id": 3, "title": "Lesen Teil 3", "sub": "Schilder und Aushänge · Aufgaben 11 bis 15 · Richtig oder Falsch", "kind": "abc", "qs": [{"n": 11, "q": "An der Haltestelle: Samstagnacht fahren sehr wenige Busse.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "F", "why": "Samstag 6.00–22.00 alle 20 Minuten, „nach 22.00 kein Busverkehr“. Nachts fährt also gar kein Bus. (Beurteilung: „sehr wenige“ ≠ keiner.)", "ctx": ["Busverkehr Linie 7 am Wochenende: Samstag 6.00 – 22.00 alle 20 Minuten. Nach 22.00 kein Busverkehr. Sonntag 8.00 – 24.00 alle 30 Minuten. Nach 22.00 kein Busverkehr."]}, {"n": 12, "q": "An der Straßenbahn-Haltestelle: Im August können Sie die Linie 18 in der Schillerstraße nehmen.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "Vom 1.7. bis 30.8. ist die Haltestelle verlegt: „Abfahrt Linie 18 Haltestelle Schillerstraße“. August liegt dazwischen.", "ctx": ["Vom 1.7. – 30.8. ist diese Haltestelle wegen Reparaturarbeiten verlegt. Abfahrt Linie 18 Haltestelle Schillerstraße."]}, {"n": 13, "q": "An der Stadtbibliothek: Heute ist der 3. Januar. Sie können heute nicht in die Bibliothek gehen.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "„Wegen Inventur geschlossen! Wir sind am Mittwoch, 4. Januar wieder für Sie da!“ Am 3. Januar ist sie also zu.", "ctx": ["Wegen Inventur geschlossen! Wir sind am Mittwoch, 4. Januar wieder für Sie da! Wenn Sie dringende Wünsche und Fragen haben, benutzen Sie bitte unseren Telefonservice: 800 444 345"]}, {"n": 14, "q": "Im Buchladen: Hier kann man Schulbücher billiger kaufen.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "Tauschmarkt für Schulbücher: „Alles zum halben Preis!“", "ctx": ["Tauschmarkt für Schulbücher! Bringt uns eure alten Schulbücher, ihr findet hier die Bücher für das nächste Schuljahr! Außerdem: Stifte, Kugelschreiber, Hefte ... Alles zum halben Preis!"]}, {"n": 15, "q": "Im Gemüsegeschäft: Der Salat ist heute nicht so teuer.", "o": {"R": "Richtig", "F": "Falsch"}, "k": "R", "why": "„Besonders günstig: Holländischer Salat“.", "ctx": ["Heute ganz frisch! Spanische Orangen, Tomaten aus Italien! Besonders günstig: Holländischer Salat. Außerdem: Frische, süße Äpfel aus Südtirol!"]}]}];
+const ALL=SECTIONS.flatMap(s=>s.qs.map(q=>({...q,sec:s})));
+const TOTAL=ALL.length,PASS=Math.ceil(TOTAL*.6);
+const KEY='a1-lesen-antwortbogen-v1';
+let st={a:{},checked:false};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.a)st=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=(s,r=document)=>r.querySelector(s);
+function render(){
+  $('#sheet').innerHTML=SECTIONS.map(s=>{
+    let h=`<section class="teil" aria-labelledby="h${s.id}"><div class="teil-h"><div><h2 id="h${s.id}">${s.title}</h2><p>${esc(s.sub)}</p></div></div>`;
+    if(s.passage)h+=`<div class="passage">${s.passage.map((p,i)=>`<p${i===0&&p.endsWith(',')?' class="sal"':''}>${p.includes('<br>')?p.split('<br>').map(esc).join('<br>'):esc(p)}</p>`).join('')}</div>`;
+    if(s.floors)h+=`<div class="tbl"><table class="floors"><tbody>${s.floors.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
+    if(s.kind==='match'){
+      h+=`<ul class="ads">${s.ads.map(([l,t,d])=>`<li class="${l===s.ex.letter?'exm':''}"><b class="l">${l})</b><span><span class="at">${esc(t)}${l===s.ex.letter?' (Beispiel)':''}</span><span class="ad">${esc(d)}</span></span></li>`).join('')}</ul>`;
+      h+=`<div class="ex"><span class="n">Bsp.</span><span><b>${esc(s.ex.text)}</b> → ${s.ex.letter}</span></div>`;
+      h+=s.qs.map(q=>`<div class="day q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body"><p class="dn">${esc(q.day)}<span class="tag"></span></p>
+        <div class="chips" role="radiogroup" aria-label="Aufgabe ${q.n}">${s.letters.map(l=>`<div class="chip" data-v="${l}"><input type="radio" name="q${q.n}" id="q${q.n}-${l}" value="${l}"><label for="q${q.n}-${l}">${l}</label></div>`).join('')}</div>
+        <p class="why"><em>Text</em>${esc(q.why)}</p></div></div>`).join('');
+    }else{
+      h+=s.qs.map(q=>`<div class="q" data-n="${q.n}"><span class="n">${q.n}</span><div class="body">${q.ctx?`<div class="passage" style="border:1px solid var(--rule);border-radius:8px;margin:0 0 8px">${q.ctx.map(c=>`<p>${esc(c)}</p>`).join('')}</div>`:''}<p class="prompt">${esc(q.q)}<span class="tag"></span></p>
+        <div class="opts" role="radiogroup" aria-label="Aufgabe ${q.n}">${Object.entries(q.o).map(([k,t])=>`<div class="opt" data-v="${k}"><input type="radio" name="q${q.n}" id="q${q.n}-${k}" value="${k}"><label for="q${q.n}-${k}"><span class="bub">${k}</span><span>${esc(t)}</span></label></div>`).join('')}</div>
+        <p class="why"><em>Text</em>${esc(q.why)}</p></div></div>`).join('');
+    }
+    return h+'</section>';
+  }).join('');
+}
+function sync(){
+  $('#root').classList.toggle('res',st.checked);
+  const m=SECTIONS.find(s=>s.kind==='match');
+  const used=new Set(m?m.qs.map(q=>st.a[q.n]).filter(Boolean):[]);
+  let answered=0,correct=0;const per={};
+  ALL.forEach(q=>{
+    const el=$(`.q[data-n="${q.n}"]`),v=st.a[q.n];
+    if(v)answered++;
+    const ok=v===q.k;if(ok)correct++;
+    (per[q.sec.id]??=[0,0])[1]++;if(ok)per[q.sec.id][0]++;
+    el.querySelectorAll('input').forEach(i=>i.checked=(i.value===v));
+    el.querySelectorAll('[data-v]').forEach(c=>{
+      const k=c.dataset.v;
+      c.classList.toggle('key',st.checked&&k===q.k);
+      c.classList.toggle('wrong',st.checked&&k===v&&v!==q.k);
+      if(q.sec.kind==='match')c.classList.toggle('used',used.has(k)&&k!==v);
+    });
+    el.classList.remove('ok','bad','skip');
+    const tag=$('.tag',el);
+    if(st.checked){el.classList.add(ok?'ok':v?'bad':'skip');tag.textContent=ok?'richtig':v?'falsch':'offen'}else tag.textContent='';
+  });
+  $('#count').textContent=`${answered} / ${TOTAL}`;
+  $('#bar').style.width=(answered/TOTAL*100)+'%';
+  $('#check').textContent=st.checked?'Keep practising':'Check answers';
+  const r=$('#result');r.hidden=!st.checked;
+  if(st.checked){
+    const pct=Math.round(correct/TOTAL*100),pass=correct>=PASS;
+    r.innerHTML=`<div class="score"><b>${correct}/${TOTAL}</b><span>${pct} %</span><span class="verdict ${pass?'pass':'fail'}">${pass?'Above the 60 % pass line':'Below the 60 % pass line'}</span></div>
+    <ul class="parts">${SECTIONS.map(s=>`<li>${s.title.replace('Lesen ','')} <b>${per[s.id][0]}/${per[s.id][1]}</b></li>`).join('')}</ul>${answered<TOTAL?`<p style="margin:10px 0 0;color:var(--muted);font-size:.88rem">${TOTAL-answered} unanswered count as wrong.</p>`:''}`;
+  }
+}
+$('#sheet').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='radio')return;
+  const n=+t.name.slice(1),sec=ALL.find(q=>q.n===n).sec;
+  if(sec.kind==='match')for(const q of sec.qs)if(q.n!==n&&st.a[q.n]===t.value)delete st.a[q.n];
+  st.a[n]=t.value;save();sync();
+});
+$('#check').addEventListener('click',()=>{st.checked=!st.checked;save();sync();if(st.checked)window.scrollTo({top:0,behavior:'smooth'})});
+let armed=null;
+$('#reset').addEventListener('click',function(){
+  if(!armed){this.textContent='Really reset?';this.classList.add('danger');armed=setTimeout(()=>{armed=null;this.textContent='Reset';this.classList.remove('danger')},3500);return}
+  clearTimeout(armed);armed=null;this.textContent='Reset';this.classList.remove('danger');
+  st={a:{},checked:false};save();sync();window.scrollTo({top:0,behavior:'smooth'});
+});
+render();sync();
+</script>
+</body>
+</html>
+</body></html>
